@@ -218,6 +218,21 @@ No MCP servers required. For extended capabilities, add to your `.mcp.json`:
 
 **Windows users:** Wrap in `"command": "cmd", "args": ["/c", "npx", "-y", "..."]`
 
+### Divi site MCP servers (third-party, optional)
+
+These servers connect an AI client to a live WordPress site so it can read and edit Divi 5 page content: module trees, presets, variables, Theme Builder. They complement this plugin; they don't replace it. They work on the builder content stored in WordPress, while Divi5 Toolkit works on your CSS files, child theme, and CI. Elegant Themes' own Divi MCP is still in testing: parts appear in the 5.20 changelog, but it has no release date.
+
+| Server | Focus | Model |
+|---|---|---|
+| **DiviFlash MCP** | Turns briefs, screenshots, or Figma links into draft pages. Runs locally for coding clients or over HTTPS for cloud AI apps. Requires DiviFlash 5.8.0+. | Included with DiviFlash plans |
+| **MCP for Divi 5** (Divi Cake) | Dry-run previews, preset and variable updates, Theme Builder edits, versioned rollbacks | Paid |
+| **DiviOps Agent** | Builds and edits native Divi 5 pages from briefs or Figma exports. Pro adds SEO workflows and cross-site transfers. | Freemium |
+| **Novamira** | Divi 5 module trees, query loops, dynamic bindings, display conditions, Theme Builder / Library items | Divi 5 tools need Pro |
+| **Wiplink** | WordPress.org connector that exposes Divi 5 design tokens and module schemas to Claude, ChatGPT, Codex, and CLI agents | Free |
+| **Respira** | Cross-builder (Divi 4 and 5 among others) with snapshots / undo | Check vendor |
+
+They write to your site, so point them at staging or take a backup first. Pricing and requirements change often; check each vendor's page. The plugin doesn't depend on, or test against, any of them.
+
 ## Configuration
 
 Create `.claude/divi5-toolkit.local.md` in your project root. Full template at `plugins/divi5-toolkit/templates/divi5-toolkit.local.md`.
@@ -411,7 +426,7 @@ divi5-toolkit/                            # ← repo root + marketplace root
     - Still open: official Divi MCP release status.
 - **Field-verified on a live 5.20.1 site:** Divi emits global variables as `:root` custom properties that module CSS references with `var()`. Default global colors use readable names (`--gcid-primary-color`, `--gcid-body-color`, …), custom colors use random IDs (`--gcid-7lrtdb031h`), image variables use `--gvid-*`, global fonts use `--et_global_*`, and layout defaults use `--content-width` / `--row-gutter-*` / `--module-gutter`. The css-patterns skill now has a table of which ones are safe to alias, and `design-tokens.css` shows how. Also confirmed: the ETmodules icon font serves WOFF2 with `font-display: swap`, and Divi-only pages ship no WordPress block styles.
 - **Research process:** `/research`, the researcher agent, and CLAUDE.md now use the help-center changelog (`help.elegantthemes.com/en/articles/9973580-divi-5-update-status`) as the source of truth, since `divi-5-<major>-<minor>-release-notes` URLs 404 from 5.16 on.
-- **Docs:** eight new troubleshooting entries (Components conversion, preset-ID omission, preset priority change, Theme Options CSS in the builder, Variable Modes not switching colors, block styles on 5.20, mode toggle not persisting, leftover modes stylesheet). `/diagnose` routes the new version-gated bugs. `docs/configuration.md` adds 5.14–5.20 rows.
+- **Docs:** new "Divi site MCP servers" README section listing third-party Divi 5 MCP servers (DiviFlash MCP, MCP for Divi 5, DiviOps, Novamira, Wiplink, Respira) and the official Divi MCP's status. Eight new troubleshooting entries (Components conversion, preset-ID omission, preset priority change, Theme Options CSS in the builder, Variable Modes not switching colors, block styles on 5.20, mode toggle not persisting, leftover modes stylesheet). `/diagnose` routes the new version-gated bugs. `docs/configuration.md` adds 5.14–5.20 rows.
 - **Knowledge:** new "Page content or layout disappeared" recovery entry in the compatibility skill, verified against Elegant Themes' Divi 5 recovery guide and Migrator docs. Divi 5 stores the layout in `post_content` as block markup, so WordPress Revisions can restore it; the builder History panel is session-only; Theme Builder layouts live in their own `et_*_layout` posts. `/diagnose` routes "content disappeared" symptoms to it; matching `docs/troubleshooting.md` entry added.
 - **Config:** template default `divi_version` bumped `"5.13"` → `"5.20"`; `last_research` bumped to `2026-12-20`. All agents and commands reference 5.20 as current. No breaking changes.
 

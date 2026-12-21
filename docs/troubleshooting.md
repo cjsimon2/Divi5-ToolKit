@@ -684,7 +684,7 @@ This is included in `accessibility.css` from the example library.
 
 ### Do I need an MCP server to use this plugin?
 
-No. The plugin works standalone. The `.mcp.json` file is intentionally empty (`{"mcpServers": {}}`). Optional MCP servers (Context7, Playwright, A11y) are documented in the README but never required.
+No. The plugin works standalone. The `.mcp.json` file is intentionally empty (`{"mcpServers": {}}`). Optional MCP servers (Context7, Playwright, A11y) are documented in the README but never required. Third-party **Divi site** MCP servers (DiviFlash MCP, MCP for Divi 5, DiviOps, Novamira, Wiplink, Respira) are a different thing: they let an AI client edit Divi 5 page content on a live site. The README lists them under "Divi site MCP servers". Use them alongside this plugin, against staging.
 
 ### Does this plugin require an internet connection?
 
