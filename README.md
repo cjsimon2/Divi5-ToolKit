@@ -1,12 +1,17 @@
 # Divi5 Toolkit
 
-The first Claude Code plugin for Divi 5 development. Validates CSS compatibility, generates Divi-ready code, scaffolds page sections, audits project health, checks accessibility, audits Core Web Vitals performance, diagnoses symptoms, learns from errors, and stays current with Divi 5 updates — all powered by Claude instead of GPT-3.5.
+A Claude Code plugin for Divi 5 development. It looks up selectors, generates and validates Divi-ready CSS, scaffolds page sections, and audits project CSS. It checks responsive layouts, accessibility, and Core Web Vitals, diagnoses symptoms, and learns from errors. Its Divi 5 knowledge base tracks every Divi release and is field-verified against live Divi markup.
 
-**For Divi 5.20+** (12 new modules since 5.6 — Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Imagely Gallery, Payment Button, Slot — plus Components, Variable Groups & Modes, Variable Math, Icon Manager, Gradient Variables, Variable Fonts, CSS Grid Editor, Loop Filters, Aspect Ratio/Framing, Variable Generators, pseudo-class editing, Composable Settings, Canvas system, Loop Builder)
+**Current with Divi 5.20.1** (December 2026):
+- **Design system:** Components + Slots, Variable Groups & Modes (native light/dark theming), Variable Math (`calc()`/`clamp()` in builder fields), Gradient Variables, Variable Generators.
+- **Tools:** Icon Manager, Variable Fonts, CSS Grid Editor, Loop Filters, Aspect Ratio / Framing, pseudo-class editing, Composable Settings, Canvas system, Loop Builder.
+- **Modules added since 5.6:** Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Imagely Gallery, Payment Button, Slot.
 
 ## Why This Exists
 
-Divi's built-in AI Agents (5.12+) only work inside the Visual Builder and only on what the builder exposes. This plugin gives you Claude with deep Divi 5 knowledge where the rest of your work happens — your CSS files, child theme, terminal, editor, and CI/CD pipeline. It knows Divi's selectors, specificity rules, breakpoints, Design Variables, Free-Form CSS, Composable Settings, Canvas system, and the full module library so you don't have to provide that context manually.
+Divi's own AI tools act on builder content. That includes the AI Agents (5.12+) inside the Visual Builder, the official Divi MCP that Elegant Themes is testing, and the [third-party Divi MCP servers](#divi-site-mcp-servers-third-party-optional).
+
+This plugin gives Claude deep Divi 5 knowledge where the rest of your work happens: your CSS files, child theme, terminal, editor, and CI/CD pipeline. It knows Divi's selectors, specificity rules, breakpoints, Design Variables and how they render on the frontend, Free-Form CSS, Composable Settings, Components, the Canvas system, and the full module library. You don't have to provide that context by hand. Its builder-first rule also tells you when a Divi setting makes custom CSS unnecessary.
 
 ## Features
 
@@ -18,11 +23,11 @@ Divi's built-in AI Agents (5.12+) only work inside the Visual Builder and only o
 - **Project Audit**: Whole-project CSS health scoring with graded report and prioritized fix list
 - **Responsive Device Check**: Verifies a page at 9 real device sizes (360px Android through 2560px ultrawide) — live viewport testing + screenshots via a browser MCP server, or static CSS risk analysis without one
 - **Accessibility Checking**: WCAG 2.1 AA compliance — focus indicators, color contrast, reduced motion, touch targets
-- **Divi 5 Knowledge Base**: Complete selector reference, 20+ D5-native modules, Design Variable system, Preset hierarchy, responsive breakpoints, Composable Settings, Canvas system, Loop Builder + Loop Filters
+- **Divi 5 Knowledge Base**: Complete selector reference, 20+ D5-native modules, Components + Slots, Design Variables (including Modes and Math) and their frontend CSS output, Preset hierarchy, responsive breakpoints, Composable Settings, Canvas system, Loop Builder + Loop Filters, and the per-version bug-fix history from 5.2 to 5.20
 - **Error Learning**: Paste Divi errors — the plugin analyzes, fixes, and remembers the pattern
 - **Self-Updating**: `/divi5-toolkit:research` refreshes the plugin's own knowledge base from upstream Divi sources on demand (recommended weekly — check `last_research` in your config)
 - **Migration Support**: Converts Divi 4 CSS patterns for Divi 5 compatibility
-- **CSS Examples**: Animation patterns, dark mode, WooCommerce, accessibility fixes, design tokens, button variants
+- **CSS Examples**: Animation patterns, dark mode (including a Divi 5.20 Variable Modes bridge), WooCommerce, accessibility fixes, design tokens, button variants, forms, Loop Builder, new-module styling
 
 ## Quickstart
 
@@ -105,6 +110,8 @@ Internal docs:
 - Dynamic CSS (94% smaller stylesheets)
 - Critical CSS (eliminates render-blocking requests)
 - Composable Settings (5.2) — toggle any design option on any sub-element
+- Components + Slots (5.15) — global modules became Components; instances render with no wrapper class, and filled Slots render `.et_pb_global_slot`
+- Design Variables emitted as `:root` custom properties (`--gcid-*`, `--gvid-*`); Variable Modes switch them through `data-divi-mode-*` attributes and `@scope`
 
 ### CSS Integration Methods
 1. Theme Options (global, no tags)
@@ -164,15 +171,15 @@ Internal docs:
 
 ### CSS Example Library
 - **Button Variants** — primary, secondary, outline, sizes
-- **Design Tokens** — complete design system template
+- **Design Tokens** — complete design system template, plus how to alias Divi's own variables (`var(--gcid-primary-color)`)
 - **Animations** — fade, slide, scale, stagger, hover effects with reduced-motion
-- **Dark Mode** — system-aware with manual toggle
+- **Dark Mode** — system-aware with a manual toggle, plus a Divi 5.20+ bridge that drives native Variable Modes from `prefers-color-scheme` and remembers the visitor's choice
 - **WooCommerce** — product grids, cards, cart, checkout
 - **Accessibility** — focus indicators, skip links, screen reader utilities, high contrast
 - **Responsive 7-Breakpoints** — full 2025-aligned breakpoint template
 - **Loop Builder** — CSS Grid card layouts, masonry, product cards, horizontal lists, pagination
 - **Forms** — Divi 5.3 pseudo-class editing (:checked/:focus/:active), custom checkboxes/radios, Contact Form 7 Styler
-- **New Modules (5.6–5.11)** — Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Gravity Forms, Charts, Payment Button styling
+- **New Modules (5.6–5.11)** — Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Gravity Forms, Charts, Payment Button styling (Slot / Components selectors live in the selector reference)
 - **Critical CSS** — hand-crafted above-the-fold template (in divi5-performance skill)
 - **Font Loading** — local @font-face with CLS-prevention metric overrides (in divi5-performance skill)
 
@@ -252,7 +259,7 @@ active_breakpoints:                   # which of Divi 5's 7 breakpoints to use
 accessibility_level: aa               # "aa" | "aaa" | "off" — strictness of accessibility checks
 flag_composable_alternatives: true    # suggest builder-native alternatives to custom CSS (Divi 5.2+)
 scaffold_style: light                 # "light" | "dark" | "brand" — default color scheme for /scaffold
-last_research: 2026-09-25             # auto-updated by divi5-researcher
+last_research: 2026-12-20             # auto-updated by divi5-researcher
 ```
 
 **What each setting affects:**
@@ -272,7 +279,16 @@ last_research: 2026-09-25             # auto-updated by divi5-researcher
 
 ## Installation
 
-There are two ways to load the plugin: per-session (one-off) or persistent (auto-loads in specific projects or globally).
+The quickest route is to install it from GitHub. Alternatively, load a local checkout per session or persistently (auto-loads in specific projects or globally).
+
+### Option 0 — Install from GitHub (simplest)
+
+```bash
+claude plugin marketplace add cjsimon2/Divi5-ToolKit
+claude plugin install divi5-toolkit@divi5-local
+```
+
+Inside Claude Code, the one-step form is `/plugin install divi5-toolkit --marketplace cjsimon2/Divi5-ToolKit`. To pick up new releases later, run `claude plugin marketplace update divi5-local` and then `claude plugin update divi5-toolkit@divi5-local`.
 
 ### Option 1 — Per-session (one-off, no setup)
 
@@ -321,7 +337,7 @@ Same JSON as Option 2, but write it to `~/.claude/settings.json` instead of the 
 
 ### How it works
 
-The Divi5-ToolKit ships with `.claude-plugin/marketplace.json` (the marketplace manifest) alongside `.claude-plugin/plugin.json` (the plugin manifest). Claude Code looks for `marketplace.json` at exactly that path inside any directory you register via `extraKnownMarketplaces`.
+The repo root is a marketplace. `.claude-plugin/marketplace.json` lists one plugin, whose own manifest lives at `plugins/divi5-toolkit/.claude-plugin/plugin.json`. Claude Code looks for `marketplace.json` at exactly that path inside any directory (or GitHub repo) you register as a marketplace.
 
 The `extraKnownMarketplaces` entry in your settings tells Claude Code to treat the local directory as a marketplace; Claude reads `.claude-plugin/marketplace.json` from that directory to discover what plugins are available; `enabledPlugins` activates the plugin from that marketplace.
 
@@ -405,7 +421,7 @@ divi5-toolkit/                            # ← repo root + marketplace root
 
 ## Changelog
 
-### v2.6.0 (December 20, 2026)
+### v2.6.0 (December 21, 2026)
 
 - **Knowledge base caught up to Divi 5.20.1** (December 5, 2026) from 5.13.1 — 13 releases. Elegant Themes stopped publishing per-version release-notes posts after 5.15, so this refresh is built from the help-center changelog, the theme-releases feature posts, and the help-center reference articles:
   - **5.14 (September 28):** beta phases declared over; Show Labels on Email Optin + Comments; Post Slider swipe controls; Column Module Elements CSS now beats phone gutter/stacked-width rules; Theme Options CSS no longer loads in the builder's top window; sticky-state CSS on CPT pages. 97 fixes.
@@ -426,6 +442,7 @@ divi5-toolkit/                            # ← repo root + marketplace root
     - Still open: official Divi MCP release status.
 - **Field-verified on a live 5.20.1 site:** Divi emits global variables as `:root` custom properties that module CSS references with `var()`. Default global colors use readable names (`--gcid-primary-color`, `--gcid-body-color`, …), custom colors use random IDs (`--gcid-7lrtdb031h`), image variables use `--gvid-*`, global fonts use `--et_global_*`, and layout defaults use `--content-width` / `--row-gutter-*` / `--module-gutter`. The css-patterns skill now has a table of which ones are safe to alias, and `design-tokens.css` shows how. Also confirmed: the ETmodules icon font serves WOFF2 with `font-display: swap`, and Divi-only pages ship no WordPress block styles.
 - **Research process:** `/research`, the researcher agent, and CLAUDE.md now use the help-center changelog (`help.elegantthemes.com/en/articles/9973580-divi-5-update-status`) as the source of truth, since `divi-5-<major>-<minor>-release-notes` URLs 404 from 5.16 on.
+- **README rewritten** for 5.20: new intro and positioning (Divi's AI Agents and MCP servers edit builder content; this plugin works on files and CI), an install-from-GitHub option, a corrected "How it works" manifest layout, updated feature/knowledge/example lists, and official changelog links. The GitHub repository description now reads Divi 5.20.
 - **Docs:** new "Divi site MCP servers" README section listing third-party Divi 5 MCP servers (DiviFlash MCP, MCP for Divi 5, DiviOps, Novamira, Wiplink, Respira) and the official Divi MCP's status. Eight new troubleshooting entries (Components conversion, preset-ID omission, preset priority change, Theme Options CSS in the builder, Variable Modes not switching colors, block styles on 5.20, mode toggle not persisting, leftover modes stylesheet). `/diagnose` routes the new version-gated bugs. `docs/configuration.md` adds 5.14–5.20 rows.
 - **Knowledge:** new "Page content or layout disappeared" recovery entry in the compatibility skill, verified against Elegant Themes' Divi 5 recovery guide and Migrator docs. Divi 5 stores the layout in `post_content` as block markup, so WordPress Revisions can restore it; the builder History panel is session-only; Theme Builder layouts live in their own `et_*_layout` posts. `/diagnose` routes "content disappeared" symptoms to it; matching `docs/troubleshooting.md` entry added.
 - **Config:** template default `divi_version` bumped `"5.13"` → `"5.20"`; `last_research` bumped to `2026-12-20`. All agents and commands reference 5.20 as current. No breaking changes.
@@ -595,7 +612,10 @@ Bug-fix release: cross-platform hook reliability, knowledge-base contradictions,
 ## Community Resources
 
 - [Elegant Themes Help Center](https://help.elegantthemes.com)
+- [Divi 5 Update Status (official changelog)](https://help.elegantthemes.com/en/articles/9973580-divi-5-update-status)
+- [Divi Changelog (per-version dates)](https://www.divichangelog.com/divi-update/divi-5)
 - [Divi 5 Changelog](https://victorduse.com/divi-5-changelog/)
+- [Components in Divi 5](https://help.elegantthemes.com/en/articles/17438180-components-in-divi-5)
 - [Custom CSS Troubleshooting Guide](https://help.elegantthemes.com/en/articles/13479939-how-to-troubleshoot-and-fix-custom-css-issues-in-divi-5)
 - [Composable Settings](https://www.elegantthemes.com/blog/theme-releases/composable-settings)
 - [Canvas System Guide](https://help.elegantthemes.com/en/articles/13249775-divi-5-canvases-off-canvas-menus-popups-canvas-portals)
