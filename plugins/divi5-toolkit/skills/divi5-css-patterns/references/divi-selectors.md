@@ -143,19 +143,20 @@ No new modules, but three changes affect what you can target:
 
 ## 5.14 – 5.20 Selector Notes (September – December 2026)
 
-One new module (Slot, 5.15) and several changes that affect what you can target. Elegant Themes has **not documented** any Component- or Slot-specific wrapper class — inspect the frontend in DevTools before writing CSS against Components.
+One new module (Slot, 5.15) and several changes that affect what you can target. Component, Slot, Icon Manager and Variable Mode markup below was **field-verified on a live 5.20.1 site (2026-12-21)**.
 
 | Change | Since | What it means for selectors |
 |--------|-------|-----------------------------|
-| Global modules became **Components**; every setting (including CSS) is shared by default | 5.15 | Module classes render as usual, but a rule added inside a Component hits every instance. For one instance, add a class in an Attributes field made **Editable on Instances** and target that. Never use the instance's order class (`.et_pb_text_0`). |
-| **Slot** module (only inside Components) | 5.15 | Group-like container with its own Attributes (ID, classes), semantic HTML tag, and CSS tab. **Empty Slots output nothing**, so `:empty` selectors won't find them. Inspect a filled Slot for its wrapper class before targeting it. |
+| Global modules became **Components**; every setting (including CSS) is shared by default | 5.15 | **No wrapper, class, or data attribute** — instances render as plain modules, each with its own order classes (`.et_pb_row_2`, `.et_pb_row_3`). A rule added inside a Component hits every instance. For one instance, add a class in an Attributes field made **Editable on Instances**. Never key on order classes. |
+| **Slot** module (only inside Components; block `divi/global-slot`) | 5.15 | Filled Slot: `<div class="et_pb_global_slot_N et_pb_global_slot et_pb_group et_pb_module et_flex_group">` — target `.et_pb_global_slot`. **Empty Slots output nothing** (but still consume an order-class index). |
 | Deleted components no longer render their instances | 5.19.1 | CSS for a deleted component's markup silently stops matching — check that the component still exists before debugging selectors. |
 | Email Optin and Comments **Show Labels** | 5.14 | Same rule as Contact Form: style real `<label>` elements via Label Text controls; don't toggle them with `display`. |
 | Column Module Elements CSS outranks phone gutter / stacked-width rules | 5.14 | Phone overrides on columns no longer need `!important` to beat block-row gutter rules. |
 | Post Filter / Post Filter Item Module Elements CSS emitted on the frontend | 5.15 | Element-level custom CSS on these modules now reaches the live page. |
 | Menu **Collapsible Mobile Menu** | 5.16 | Nested mobile submenus get native collapse markup — inspect before replacing hand-rolled submenu toggles. |
-| Icon Manager custom icons | 5.17 | Rendering (inline SVG vs font glyph) is undocumented. Existing `.et-pb-icon` rules still apply to native icons; inspect custom ones before styling. |
+| Icon Manager custom SVG icons | 5.17 | Same `.et-pb-icon` span (zero-width-space glyph); the SVG is a CSS `mask-image` filled with `background-color: var(--divi-icon-svg-color)` (default `currentColor`) and sized by `--divi-icon-svg-size` (default `1em`). `color` / `font-size` work; SVG fills are ignored. |
 | Presets omit CSS IDs and `id` custom attributes | 5.18 | See the 5.13 row above — classes, interactions, and wrapper attributes still emit. |
+| Variable Modes on elements | 5.20 | Moded elements carry `data-divi-mode-colors="vm-<id>"` (or `-numbers`, etc.). `[data-divi-mode-colors="vm-<id>"] .my-card {}` works but IDs are random per site — prefer binding values to variables so modes flow through. Toggle/Add/Remove Mode interactions only flip this attribute. |
 | Stacked Option Group Presets publish in authored priority order | 5.20 | Free-Form CSS from stacked presets now cascades in the order shown in the builder (negative priorities included). |
 | Legacy CSS classes restored in Attributes settings; custom HTML attribute merging fixed | 5.20 | Classes that went missing from migrated modules' Attributes are back — re-check selectors you rewrote to work around it. |
 

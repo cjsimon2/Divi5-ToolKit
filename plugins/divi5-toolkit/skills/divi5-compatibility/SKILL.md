@@ -280,7 +280,7 @@ body .et_pb_button:hover {
 ### Issue: Custom CSS on one component instance changes every instance (5.15+)
 **Symptom:** Free-Form or Module Elements CSS added to a module inside a Component appears on every page that uses the Component.
 **Cause:** Every setting in a Component — including its CSS — is shared by default.
-**Fix:** Either make that setting editable per instance (hover the label → link icon → **Make Editable on Instances**), or put a per-instance class in an editable Attributes field and scope a Theme Options / child-theme rule to that class. Don't use the instance's order class (`.et_pb_text_0`) as the handle.
+**Fix:** Either make that setting editable per instance (hover the label → link icon → **Make Editable on Instances**), or put a per-instance class in an editable Attributes field and scope a Theme Options / child-theme rule to that class. Instances render with no component wrapper or class, and each gets its own order class (`.et_pb_row_2`, `.et_pb_row_3` — field-verified 5.20.1), but those renumber on any page edit, so don't use them as the handle.
 
 ### Issue: Selector for a preset-defined CSS ID matches nothing (5.18+)
 **Symptom:** `#hero-cta` was set in a module preset; the rule worked on 5.13–5.17 and stopped matching after updating.
@@ -300,7 +300,17 @@ body .et_pb_button:hover {
 ### Issue: Colors don't switch when a Variable Mode changes (5.20+)
 **Symptom:** A section set to a dark mode (or toggled by a Toggle Mode interaction) switches some colors but not others.
 **Cause:** Only values bound to variables in the moded group follow the mode. Hard-coded hex values — in builder fields or in custom CSS — don't.
-**Fix:** Replace the fixed value with the variable (right-click → Convert to Variable). For custom CSS that must follow modes, keep it minimal and verify the frontend mechanism in DevTools first; ET hasn't documented how modes are emitted.
+**Fix:** Replace the fixed value with the variable (right-click → Convert to Variable). Custom CSS follows modes automatically if it uses `var(--gcid-…)` — Divi redeclares those properties under `[data-divi-mode-colors="vm-<id>"]` (field-verified 5.20.1).
+
+### Issue: Dark-mode toggle resets on reload (5.20.1+)
+**Symptom:** A Toggle Mode interaction switches a section or the page to a dark mode, but the next page load is light again.
+**Cause:** Mode interactions only add/remove the `data-divi-mode-<type>="vm-<id>"` attribute on the target element; they write no cookie or localStorage (field-verified 5.20.1).
+**Fix:** For persistence or `prefers-color-scheme` detection, set the same attribute with a small script (see the "Divi 5.20+ bridge" in `css-patterns/examples/dark-mode.css`).
+
+### Issue: A `divi-variable-modes` style block appears on every page after experimenting with modes (5.20+)
+**Symptom:** After adding and then deleting a Variable Mode, every page still ships an inline `<style id="divi-variable-modes">` block.
+**Cause:** Adding the first mode of a type creates a base mode ("Light Mode" / "Regular") that the builder will not delete. Its existence keeps the modes stylesheet on, even with no assignments.
+**Fix:** Harmless visually (it repeats the default values), about 2 KB per page. There is no builder control to remove the base mode; test modes on staging.
 
 ### Issue: Header/menu layout breaks after clearing Static CSS (5.6, field-verified 2026-06-12)
 **Symptom:** A previously centered header menu (e.g., `inline_centered_logo` style) packs to the left on every page immediately after clearing the Static CSS cache. No custom CSS touches the menu.
@@ -607,6 +617,7 @@ If a user is on a Divi version older than the fix for their issue, the answer is
 | Different stacked preset wins after updating | 5.20 publishes stacked Option Group Presets in authored priority order | Reorder presets; remove `!important` added for the old order |
 | Theme Options CSS no longer affects builder UI | By design since 5.14 (no longer loads in the builder's top window) | Use Workspaces or an admin-only stylesheet |
 | Wrong colors flash on load, then correct | Global CSS variables loading late (pre-5.19.1) | Update to 5.19.1+; clear Static CSS |
+| Toggled dark mode lost on reload | Mode interactions don't persist (5.20.1) | Set `data-divi-mode-colors` from a script with localStorage / `matchMedia` |
 | Imported layout changed site custom CSS | Layout-import CSS sanitization bypass (pre-5.20) | Update to 5.20+ before importing third-party layouts |
 
 ## Compatibility Modes

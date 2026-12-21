@@ -454,6 +454,22 @@ Use `/divi5-toolkit:generate` with "loop builder card" as the prompt to get a co
 
 **Fix:** Replace the fixed values with variables (right-click a field → Convert to Variable). Keep a CSS dark-mode layer (`examples/dark-mode.css`) only for `prefers-color-scheme` auto-switching or sites below 5.20, and don't drive the same element from both.
 
+### Dark-mode toggle forgets the visitor's choice on reload
+
+**Symptom:** A Divi 5.20.1 Toggle Mode interaction switches the page to dark, but the next page load is light again.
+
+**Cause:** Mode interactions only add or remove the `data-divi-mode-colors="vm-…"` attribute on the target element. They don't write a cookie or localStorage.
+
+**Fix:** Use the "Divi 5.20+ bridge" script at the bottom of `skills/divi5-css-patterns/examples/dark-mode.css`. It sets the same attribute from `localStorage` and `prefers-color-scheme`.
+
+### Every page has a `divi-variable-modes` style block after testing Variable Modes
+
+**Symptom:** You added a Variable Mode, deleted it again, and pages still ship an inline `<style id="divi-variable-modes">`.
+
+**Cause:** Adding the first mode of a type also creates a base mode ("Light Mode" for colors). The builder won't delete that base mode, and while it exists Divi keeps emitting the modes stylesheet.
+
+**Fix:** Nothing breaks: the block repeats your default values and costs about 2 KB per page. Avoid it by trying modes on staging first.
+
 ### Contact Form 7 Styler fields look unstyled
 
 **Symptom:** Contact Form 7 fields inside a Divi page ignore your custom CSS after upgrading to Divi 5.3+.

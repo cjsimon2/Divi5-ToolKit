@@ -58,8 +58,8 @@ If stale (>7 days) or user requested, proceed.
 
 **New Features:**
 - New modules (Group, Carousel, Canvas, etc.; 5.6 added Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed; 5.8 added Tooltip; 5.10 added Post Filter + Post Filter Item; 5.11 added Charts, Gravity Forms, Imagely Gallery, Payment Button; 5.15 added Slot — now 20+ D5-native modules)
-- **Components + Slots** (shipped 5.15 — global modules auto-converted, selective sync, Slot module). Still undocumented: any Component/Slot wrapper class or data attribute on the frontend. Capture it the moment a source (ET docs, dev docs, community DevTools write-ups) shows it
-- **Variable Groups & Modes** (5.20) + Toggle/Add/Remove Mode interactions (5.20.1): still undocumented — how modes are emitted on the frontend and whether toggled modes persist
+- **Components + Slots** (shipped 5.15; frontend markup field-verified on 5.20.1 — no component wrapper, Slot renders `.et_pb_global_slot`). Re-verify only if release notes mention component/slot rendering
+- **Variable Groups & Modes** (5.20) + Toggle/Add/Remove Mode interactions (5.20.1): field-verified — `data-divi-mode-<type>` attributes + a `divi-variable-modes` `@scope` stylesheet; interactions don't persist. Watch for persistence or `prefers-color-scheme` support being added
 - **Divi MCP** — official MCP server partly present in 5.20 per the changelog; record release status, auth model, and whether it can read/write custom CSS
 - Design Variables / Presets updates (5.4 Sizing/Colorscheme Variable Generators; 5.6 Color Scale/Harmony Generators; 5.7 Gradient Variables; 5.18 Variable Math + nesting; 5.20 Groups & Modes, stacked-preset priority)
 - Loop Builder / Interactions updates

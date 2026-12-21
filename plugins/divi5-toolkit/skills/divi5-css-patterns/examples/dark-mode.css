@@ -12,9 +12,13 @@
    (Inherit Parent / Global Default / named mode), and 5.20.1's
    Toggle Mode / Add Mode / Remove Mode interaction actions switch
    modes at runtime — a native dark-mode toggle without this file.
-   Keep this CSS for what modes don't cover: automatic switching from
-   `prefers-color-scheme`, and sites below 5.20. Don't mix both on the
-   same elements — pick one source of truth for each color.
+   Under the hood (field-verified 5.20.1) a mode is just an attribute,
+   `data-divi-mode-colors="vm-<id>"`, that Divi's own CSS keys variable
+   overrides on. Interactions don't persist it across reloads. To add
+   OS-preference detection or persistence, use the "Divi 5.20+ bridge"
+   script at the bottom instead of this file's class-based tokens.
+   Keep the CSS tokens here for sites below 5.20 or for colors that
+   aren't Divi variables. Don't drive one element from both systems.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
@@ -220,6 +224,34 @@ body .et_pb_button.dm-btn-outline:hover {
     btn.addEventListener('click', function() {
       document.body.classList.toggle('dark-mode');
       localStorage.setItem('darkMode', document.body.classList.contains('dark-mode'));
+    });
+  })();
+  </script>
+*/
+
+/* --------------------------------------------------------------------------
+   Divi 5.20+ bridge: drive a native Variable Mode from the OS preference
+   and remember the visitor's choice (Code Module or child-theme footer).
+   Find your dark mode's ID by inspecting any element assigned to it in the
+   builder (data-divi-mode-colors="vm-…"). This sets the same attribute the
+   Toggle Mode interaction sets, so Divi's own mode CSS does the styling.
+   -------------------------------------------------------------------------- */
+/*
+  <script>
+  (function () {
+    var DARK = 'vm-xxxxxxxxxx';                 // your Colors mode ID
+    var KEY = 'my-color-mode';                   // localStorage key
+    var root = document.body;
+    var saved = localStorage.getItem(KEY);
+    var wantDark = saved ? saved === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    if (wantDark) root.setAttribute('data-divi-mode-colors', DARK);
+    var btn = document.getElementById('dm-toggle'); // optional toggle button
+    if (btn) btn.addEventListener('click', function () {
+      var on = root.getAttribute('data-divi-mode-colors') === DARK;
+      if (on) root.removeAttribute('data-divi-mode-colors');
+      else root.setAttribute('data-divi-mode-colors', DARK);
+      localStorage.setItem(KEY, on ? 'light' : 'dark');
     });
   })();
   </script>

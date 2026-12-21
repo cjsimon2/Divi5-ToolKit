@@ -116,7 +116,17 @@ The skill auto-activates for any Divi CSS task, but many things that previously 
 - **Global modules are now Components** — converted automatically, nothing to do. Every setting is shared by default; per setting, hover its label → link icon → **Make Editable on Instances** (selective sync). Detached values now **inherit the component's value** until overridden — before 5.15, unsyncing left the setting empty, so old global modules with unsynced design settings can render differently after updating.
 - **Slot module** — Group-like container available only inside a Component; each instance fills it with its own modules. **Empty Slots output nothing on the frontend.** Has its own Attributes (ID, classes), semantic HTML tag, and CSS tab. Cannot sit inside another Slot or a Group Carousel.
 - Components nest; local presets can be applied over a component's presets; the **Components Manager** edits/duplicates/deletes in the builder; components travel with layout exports. Editing requires the **Edit Global Items** role permission.
-- **CSS implications (verify in DevTools — ET documents no Component- or Slot-specific wrapper class):** custom CSS inside a Component is a shared setting, so it applies to every instance unless made editable per instance. Don't key per-instance styling on order classes (`.et_pb_text_0`) — put a class in a per-instance editable Attributes field, or on the Slot.
+- **Frontend markup (field-verified on a live 5.20.1 site, 2026-12-21):**
+  - A Component instance renders exactly like plain modules: **no wrapper element, class, or data attribute**.
+  - Each instance gets its own order classes. Two instances of a row component rendered as `.et_pb_row_2` and `.et_pb_row_3`, with `.et_pb_text_1` and `.et_pb_text_2` inside.
+  - Storage: `<!-- wp:divi/global-layout {"globalModule":<library id>,"blockName":"divi/row",…} -->`, and the children carry `syncNodeId` and `localAttrOverridePaths`.
+- **Slot markup:** the block is `divi/global-slot` (with a `slotId`).
+  - An **empty Slot renders nothing**.
+  - A filled Slot renders `<div class="et_pb_global_slot_N et_pb_global_slot et_pb_group et_pb_module et_flex_group">`. Target `.et_pb_global_slot`, and `.et_pb_global_slot .et_pb_button` and so on inside it. Group styles apply too.
+  - The Slot only exists inside a Component: adding one outside component editing is stripped on save.
+- **CSS implications:** custom CSS inside a Component is a shared setting, so it applies to every instance unless you make it editable per instance.
+  - Order classes differ per instance but renumber whenever the page changes, so don't key per-instance styling on them.
+  - Instead, put a class in a per-instance editable Attributes field, or style through the Slot.
 - **Fixed**: Module Elements custom CSS output for Post Filter / Post Filter Item; Background Patterns and Masks from Element / Background Option Group presets; preset-inherited background blend modes; custom z-index ignored while sticky; frontend styles breaking on an invalid character in a spacing value; Gallery Slider Image Design styles; Post Carousel title composable settings landing on the module wrapper.
 - **5.15.1 (October 10)**: Blurb justify-content with min-height/height; Pricing Tables Vertical Gap 0 not applied; Tooltip now stays with its target on scroll; Contact Form mail-header injection fixed.
 
@@ -126,7 +136,11 @@ The skill auto-activates for any Divi CSS task, but many things that previously 
 - Inherited values show gray and explicit values blue on button/checkbox options — a quick way to see what a preset supplies.
 
 ### 5.17 (October 22, 2026) — Icon Manager
-- **Icon Manager** — import custom SVGs or WOFF2/WOFF/TTF/OTF icon fonts into collections, use them in every icon picker, export/import collections. Use this instead of enqueueing an icon font and overriding `.et-pb-icon` glyphs with CSS. Custom-icon frontend markup isn't documented — inspect before styling.
+- **Icon Manager** — import custom SVGs or WOFF2/WOFF/TTF/OTF icon fonts into collections, use them in every icon picker, export/import collections. Use this instead of enqueueing an icon font and overriding `.et-pb-icon` glyphs with CSS.
+  - **Custom SVG icon markup (field-verified on a live 5.20.1 site, 2026-12-21):** the same `<span class="et-pb-icon">` as native icons, holding a zero-width-space glyph.
+  - Divi draws the SVG as a CSS **mask** (`mask-image: url(…svg)`, `mask-size: contain`) filled with `background-color: var(--divi-icon-svg-color)`, sized by `width/height: var(--divi-icon-svg-size)`. The defaults are `currentColor` and `1em`.
+  - So `color` and `font-size` style it like a font icon. The SVG's own fills are ignored (it's a single-color silhouette).
+  - Override `--divi-icon-svg-color` / `--divi-icon-svg-size` for finer control. Native icons set `mask-image: none`.
 - Native Divi icons now ship as **WOFF2**.
 - **Fixed**: Gallery grid images too small on tablet/phone with gutter width 1; SVG module Sticky-state graphic; Theme Builder animated absolutely-positioned sections disappearing on tablet/phone; Vimeo empty space from fluid-wrapper padding.
 
@@ -148,7 +162,7 @@ The skill auto-activates for any Divi CSS task, but many things that previously 
 ### 5.20 (December 3, 2026) — Variable Groups & Modes
 - **Variable Groups** organize variables (e.g. "Cinema palette"); **Variable Modes** add alternate value columns (e.g. Light Mode / "after dark") for Colors, Numbers, Fonts, Gradients, Images, Links, and Text — each type has its own mode list.
 - Assign a mode per element under **Variable Modes** (settings panel, top right, next to presets): **Inherit Parent**, **Global Default** (the starred column), a named mode, or **Component Default** on component instances. Children inherit, so a light card inside a dark section needs no CSS. Only variable-bound values switch — hard-coded hex values don't follow modes.
-- **5.20.1 (December 5)** added **Toggle Mode / Add Mode / Remove Mode** interaction actions — a native theme switcher. This replaces most class-toggle dark-mode CSS + JS (see `examples/dark-mode.css`). ET documents manual assignment only: `prefers-color-scheme` auto-switching still needs CSS, and the frontend mechanism (scoped custom properties vs classes) is undocumented — inspect before writing CSS against it.
+- **5.20.1 (December 5)** added **Toggle Mode / Add Mode / Remove Mode** interaction actions — a native theme switcher. This replaces most class-toggle dark-mode CSS + JS (see `examples/dark-mode.css`). The toggled state is **not persisted** (verified): reloading the page drops it. The frontend mechanism is documented under Design Variable System → Variable Groups & Modes below.
 - **Stacked Option Group Presets (including their Free-Form CSS) now publish in authored priority order, negative priorities included.** If you compensated for a wrong cascade order with `!important` or extra specificity, re-test.
 - Legacy CSS classes missing from Attributes settings restored; custom HTML attribute merging fixed; stray render attributes removed from Button presets; preset CSS targeting for Link wrappers fixed; stale/missing generated CSS cache files recovered.
 - Heading module accepts Heading Text presets; Dropdown module gained separate menu animation options; Blurb icon links get accessible names; Group Carousel arrows respond to Enter/Space; WooCommerce loops gained featured/sale filters.
@@ -403,13 +417,35 @@ Use your own prefixed tokens (`examples/design-tokens.css`) for anything you def
 ### Variable Math + Nesting (5.18)
 - Type `{{` in a number, text, URL, or CSS number field to insert a variable chip; type operators around it: `Base Space * 2`, `Base Space + Gutter`, `Base Space * -1`.
 - Wrap chips in CSS functions directly in the field: `clamp([Heading Min], 7vw, [Heading Max])`, `min([Panel Max], 90vw)`, `max([Panel Min], 50vw)`.
+- **Output is native CSS with live `var()` references (field-verified on a live 5.20.1 site, 2026-12-21):**
+  - `clamp([Min], 5vw, [Max])` in a heading size field publishes as `font-size:clamp(var(--gvid-…),5vw,var(--gvid-…))`, and `[Min] * 2` publishes as `calc(var(--gvid-…) * 2)`.
+  - Number variables are declared on `:root` (`--gvid-<id>: 2rem`).
+  - So changing the variable, or its Number mode, updates every expression without regenerating module CSS.
+  - In stored content the token is `$variable({"type":"number","value":{"name":"gvid-…","settings":{}}})$`.
 - Builder-first rule: a fluid heading or spacing scale that used to need a custom `clamp()` rule per element is now a Number variable plus a field expression. Write CSS only when the value depends on something the builder can't express (container queries, `:has()`, cross-element relationships).
 
 ### Variable Groups & Modes (5.20)
-- A **mode** is an alternate value column for a variable group (Light / Dark, Brand A / Brand B, Compact / Comfortable for Numbers).
-- Assign per element (Inherit Parent / Global Default / named mode / Component Default); modes cascade to children.
-- 5.20.1 interaction actions **Toggle Mode**, **Add Mode**, **Remove Mode** switch modes on target modules at runtime — the builder-native dark-mode toggle.
-- Still CSS: `prefers-color-scheme` auto-detection and anything bound to hard-coded (non-variable) values. Whether a toggled mode persists across visits is undocumented — test it (5.20 made interaction cookie expiration configurable in days, default 365).
+- **Modes are defined per variable type, not per group.** Adding a Colors mode gives *every* color variable a value column in that mode, and unset values inherit Global Default. Groups only organize the Variables modal.
+- Assign a mode per element (Inherit Parent / Global Default / named mode / Component Default); modes cascade to children.
+- 5.20.1 interaction actions **Toggle Mode**, **Add Mode** and **Remove Mode** switch modes on target modules at runtime. This is the builder-native dark-mode toggle.
+
+**Frontend mechanism (field-verified on a live 5.20.1 site, 2026-12-21):**
+- An element with a mode gets `data-divi-mode-<type>="vm-<id>"`, for example `data-divi-mode-colors="vm-de31m70vr2"`.
+- A `<style id="divi-variable-modes">` block redeclares the variables for each mode:
+  ```css
+  :root,[data-divi-mode-colors]{ /* defaults */ }
+  [data-divi-mode-colors="vm-<id>"]{--gcid-…: <mode value>; …}
+  @scope ([data-divi-mode-colors="vm-<id>"]) to ([data-divi-mode-colors]){ :scope,[data-divi-mode-colors]{ … } }
+  ```
+  Nested assignments therefore win (donut scope), and module CSS keeps using `var(--gcid-…)`.
+- This requires browsers that support CSS `@scope`.
+- Toggle/Add/Remove Mode interactions only set or remove that attribute on the target element. They write **no cookie or localStorage**, so the state resets on reload.
+
+**Still needs custom code:**
+- `prefers-color-scheme` auto-switching and persisting a visitor's choice. Set the same attribute yourself, e.g. `document.body.setAttribute('data-divi-mode-colors', 'vm-<id>')` from `matchMedia` or a cookie. This is the exact mechanism the interaction uses; see `examples/dark-mode.css`.
+- Anything bound to hard-coded (non-variable) values.
+
+**Gotcha:** adding the first mode of a type also creates a permanent base mode ("Light Mode" for colors, "Regular" for numbers) that cannot be deleted. From then on Divi emits the `divi-variable-modes` block (about 2 KB inline) on every page, even after you delete your extra modes. Experiment with modes on staging, not production.
 
 ### Preset Hierarchy
 
