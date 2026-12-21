@@ -133,7 +133,10 @@ h1, h2, h3, h4, h5, h6,
    glyphs look worse than a brief blank space. Or convert to inline SVG.
    Divi 5.17+: native icons ship as WOFF2, and custom SVG / icon-font
    collections belong in the builder's Icon Manager instead of a hand-
-   written @font-face like the one below.
+   written @font-face like the one below. Field-verified on 5.20.1: Divi's
+   own ETmodules @font-face lists modules.woff2 ahead of woff/ttf and sets
+   font-display: swap — don't redeclare it; this block shows the pattern
+   for third-party icon fonts only.
    -------------------------------------------------------------------------- */
 @font-face {
   font-family: 'ETmodules';  /* Divi's icon font */

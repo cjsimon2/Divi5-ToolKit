@@ -386,7 +386,19 @@ Divi 5 has 7 types of Design Variables (managed via the Visual Builder UI):
 | **Links** | URL values | Social media links |
 | **Gradients** (5.7) | Reusable gradient definitions | Hero background gradient, gradient text fill |
 
-Design Variables complement CSS custom properties — they don't replace them. Use Design Variables for no-code workflows and CSS variables for developer control. Don't reference Divi's emitted variable names from custom CSS — they are internal IDs that Elegant Themes says can change. Define your own tokens instead (`examples/design-tokens.css`).
+Design Variables complement CSS custom properties — they don't replace them. Use Design Variables for no-code workflows and CSS variables for developer control.
+
+**How Divi emits variables on the frontend** (field-verified on a live 5.20.1 site, 2026-12-20). Divi declares them on `:root` in the `divi-dynamic-critical-inline-css` style block, and module CSS references them with `var()`. They are not resolved to static values:
+
+| Custom property | Source | Safe to reference from your CSS? |
+|---|---|---|
+| `--gcid-primary-color`, `--gcid-secondary-color`, `--gcid-heading-color`, `--gcid-body-color`, `--gcid-link-color` | Default global colors (Theme Customizer) | Yes — readable names; Divi itself uses `var(--gcid-body-color,#404040)` on `body` |
+| `--gcid-<10-char id>` (e.g. `--gcid-7lrtdb031h`) | Custom global colors | Only for one-off site CSS — the ID dies with the variable; never in portable/shipped CSS |
+| `--gvid-<id>` + `--et-image-color-weight-gvid-<id>` / `--et-image-blend-gvid-<id>` | Image variables (`url(...)`) | No — internal |
+| `--et_global_heading_font`, `--et_global_body_font`, `--et_global_*_font_weight`, `--et_global_body_font_size`, `--et_global_body_font_height` | Global font settings | Yes, for matching Divi typography in custom components |
+| `--content-width`, `--content-max-width`, `--section-padding`, `--section-gutter`, `--row-gutter-horizontal`, `--row-gutter-vertical`, `--module-gutter` | Divi layout defaults | Yes, read-only — align custom layouts with Divi's grid instead of hard-coding widths |
+
+Use your own prefixed tokens (`examples/design-tokens.css`) for anything you define. Point them at Divi's readable names when you want builder changes to flow through, e.g. `--my-brand: var(--gcid-primary-color);`.
 
 ### Variable Math + Nesting (5.18)
 - Type `{{` in a number, text, URL, or CSS number field to insert a variable chip; type operators around it: `Base Space * 2`, `Base Space + Gutter`, `Base Space * -1`.

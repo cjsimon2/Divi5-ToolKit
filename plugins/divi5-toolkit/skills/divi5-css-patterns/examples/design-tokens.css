@@ -10,8 +10,10 @@
    (`Base Space * 2`) or wrapped in clamp()/calc()/min()/max() directly
    in builder fields. If editors work in the builder, mirror the spacing
    and type scale below as Design Variables so builder values and CSS
-   stay in sync. Don't reference Divi's emitted variable names in CSS —
-   they are internal IDs that can change; use these tokens instead.
+   stay in sync. Divi emits global colors as `:root` custom properties:
+   readable defaults (`--gcid-primary-color`, `--gcid-body-color`, ...)
+   are safe to alias, e.g. `--color-primary: var(--gcid-primary-color);`.
+   Custom colors get random IDs (`--gcid-7lrtdb031h`) — don't ship those.
    ========================================================================== */
 
 :root {
