@@ -53,7 +53,7 @@ default_format: theme-options         # "theme-options" | "code-module"
 css_prefix: my                        # custom CSS class prefix
 
 # ─── Project Targeting ────────────────────────────────────────────────────
-divi_version: "5.13"                  # "5.0" through "5.13"
+divi_version: "5.20"                  # "5.0" through "5.20"
 active_breakpoints:                   # which of Divi 5's 7 breakpoints to use
   - phone
   - tablet
@@ -69,7 +69,7 @@ flag_composable_alternatives: true    # true | false
 scaffold_style: light                 # "light" | "dark" | "brand"
 
 # ─── Knowledge Base ───────────────────────────────────────────────────────
-last_research: 2026-09-25             # YYYY-MM-DD, auto-updated by /research
+last_research: 2026-12-20             # YYYY-MM-DD, auto-updated by /research
 
 # ─── Auto-populated ───────────────────────────────────────────────────────
 learned_errors: []                    # populated by divi5-error-learner
@@ -158,9 +158,16 @@ The Divi version your project targets.
 | `"5.10"` | Adds Post Filter + Post Filter Item modules (front-end Loop Builder filtering), row-granular lazy loading, deferred local videos, corrected fluid breakpoint sizing. |
 | `"5.11"` | Adds Charts, Gravity Forms, Imagely Gallery, and Payment Button modules; flexbox `alignItems` CSS classes on Column/Section/Row/Group. |
 | `"5.12"` | Adds AI Agents and backdrop blur / invert / sepia Filters. Presets emit CSS classes on the frontend and no longer override the module's own class. Host page caches no longer fully purged on save. |
-| `"5.13"` (recommended) | Maintenance release: LayoutStyle unit parity for display/gap/flex, migrated Divi 4 Free-Form CSS applies on the frontend, Contact Form Show Labels, Slider swipe controls, Conditional Display asset pruning, preset custom IDs emitted. 5.13.1 refreshed Divi AI models. |
+| `"5.13"` | Maintenance release: LayoutStyle unit parity for display/gap/flex, migrated Divi 4 Free-Form CSS applies on the frontend, Contact Form Show Labels, Slider swipe controls, Conditional Display asset pruning, preset custom IDs emitted. 5.13.1 refreshed Divi AI models. |
+| `"5.14"` | Declared production-ready. Show Labels on Email Optin + Comments, Post Slider swipe controls, Column Module Elements CSS beats phone gutter/stacked-width rules, Theme Options CSS no longer loads in the builder's top window. |
+| `"5.15"` | **Components + Slots**: global modules auto-converted to Components (detached settings now inherit the component value), new Slot module, nested components, Components Manager. |
+| `"5.16"` | Multi-select + bulk editing; Menu Collapsible Mobile Menu for nested submenus. |
+| `"5.17"` | Icon Manager (custom SVG / icon-font collections); native icons ship as WOFF2. |
+| `"5.18"` | Variable Math, nested variables, variables inside `calc()`/`clamp()`/`min()`/`max()`; presets stop emitting CSS IDs / `id` attributes. |
+| `"5.19"` | Divi Notes (builder-only); MultiView/Waypoints scripts pruned. 5.19.1 adds Static positioning and stops rendering instances of deleted components. |
+| `"5.20"` (recommended) | Variable Groups & Modes; stacked Option Group Presets publish in authored priority order; global variables cached; WP block styles dropped on Divi-only pages; layout-import CSS sanitization fix. 5.20.1 adds Toggle / Add / Remove Mode interactions. |
 
-**Recommendation:** Use `"5.13"` — or just run `/divi5-toolkit:setup`, which reads the installed version from the theme's `style.css`. The plugin tailors its advice to the version you set — `/audit` gates Composable Settings suggestions on 5.2+, the performance agent recommends Aspect Ratio for CLS only on 5.5+, the form CSS examples assume 5.3+ pseudo-class editing, grid advice prefers the Grid Editor on 5.9+, and so on.
+**Recommendation:** Use `"5.20"` — or just run `/divi5-toolkit:setup`, which reads the installed version from the theme's `style.css`. The plugin tailors its advice to the version you set — `/audit` gates Composable Settings suggestions on 5.2+, the performance agent recommends Aspect Ratio for CLS only on 5.5+, the form CSS examples assume 5.3+ pseudo-class editing, grid advice prefers the Grid Editor on 5.9+, and so on.
 
 **Read by:** `/setup` (writes), `/selector`, `/generate`, `/audit`, `/diagnose`, `/responsive`, `divi5-performance` agent (feature gating and version-aware advice)
 
@@ -285,7 +292,7 @@ validation_mode: advisory
 auto_validate: true
 default_format: theme-options
 css_prefix: my
-divi_version: "5.13"
+divi_version: "5.20"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -299,7 +306,7 @@ validation_mode: strict
 auto_validate: true
 default_format: child-theme
 css_prefix: acme         # set per client
-divi_version: "5.13"
+divi_version: "5.20"
 active_breakpoints: [phone, tablet, desktop, widescreen]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -313,7 +320,7 @@ validation_mode: strict
 auto_validate: true
 default_format: child-theme
 css_prefix: gov
-divi_version: "5.13"
+divi_version: "5.20"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: aaa
 flag_composable_alternatives: true
@@ -327,7 +334,7 @@ validation_mode: advisory
 auto_validate: true
 default_format: theme-options
 css_prefix: shop
-divi_version: "5.13"
+divi_version: "5.20"
 active_breakpoints: [phone, tablet, desktop, widescreen]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -341,7 +348,7 @@ validation_mode: advisory
 auto_validate: false      # skip the noise on throwaway code
 default_format: code-module
 css_prefix: tmp
-divi_version: "5.13"
+divi_version: "5.20"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: off  # OK for throwaway code
 flag_composable_alternatives: false

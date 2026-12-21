@@ -4,7 +4,7 @@ Guidance for developers working **on** the Divi5 Toolkit plugin itself (not end 
 
 ## Project Type
 
-Claude Code **plugin** for Divi 5 (WordPress page builder, currently 5.13) development. This repository is composed of markdown, JSON, and CSS — there is no compiled code, no build step, and no runtime beyond what Claude Code provides when the plugin is loaded.
+Claude Code **plugin** for Divi 5 (WordPress page builder, currently 5.20) development. This repository is composed of markdown, JSON, and CSS — there is no compiled code, no build step, and no runtime beyond what Claude Code provides when the plugin is loaded.
 
 ## Architecture
 
@@ -167,5 +167,5 @@ Divi ships updates frequently. Keeping the plugin accurate matters more than shi
 - The `divi5-researcher` agent runs on-demand via `/divi5-toolkit:research` and refreshes knowledge in the skill files.
 - Manual research (new modules, spec changes, bug fixes you learn about) goes into `skills/divi5-css-patterns/SKILL.md` or `skills/divi5-compatibility/SKILL.md` — whichever is more appropriate.
 - Bump `last_research` in the config template (`plugins/divi5-toolkit/templates/divi5-toolkit.local.md`) when you do a knowledge refresh.
-- Release-notes URLs follow `elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes` (5.9 is the exception: `/divi-5-9`). divichangelog.com lists exact per-version dates including point releases; the Elegant Themes blog post date can differ from the actual release date by a day or two — the plugin uses the blog dates.
+- The authoritative per-version changelog is the help-center article `help.elegantthemes.com/en/articles/9973580-divi-5-update-status` (raw text at `elegantthemes.com/api/changelog/divi-5.txt`). Per-version blog posts at `elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes` exist only through 5.15 (5.9 is the exception: `/divi-5-9`); from 5.16 on, major features get their own posts under `/blog/theme-releases/<slug>`. divichangelog.com lists exact per-version dates including point releases; the Elegant Themes blog post date can differ from the actual release date by a day or two — the plugin uses the blog dates.
 - v2.1.0–v2.1.5 had a `SessionStart` hook that warned users when `last_research` was more than 7 days stale. v2.1.6 removed it because Claude Code's `prompt`-type hooks require a `ToolUseContext` that doesn't exist at session start; the hook was throwing a startup error in every session. Keep the freshness honest by actually updating `last_research` on every research run, since users no longer get an automatic nudge.

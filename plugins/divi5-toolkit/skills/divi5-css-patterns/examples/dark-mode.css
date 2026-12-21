@@ -6,6 +6,15 @@
    Supports:   prefers-color-scheme media query + manual toggle
    Toggle:     Add `.dark-mode` class to <body> via JS (example at bottom)
    Note:       Includes `prefers-reduced-motion` fallback at bottom
+
+   Divi 5.20+: try the builder first. Variable Groups & Modes give each
+   color variable a Light / Dark value column, assigned per element
+   (Inherit Parent / Global Default / named mode), and 5.20.1's
+   Toggle Mode / Add Mode / Remove Mode interaction actions switch
+   modes at runtime — a native dark-mode toggle without this file.
+   Keep this CSS for what modes don't cover: automatic switching from
+   `prefers-color-scheme`, and sites below 5.20. Don't mix both on the
+   same elements — pick one source of truth for each color.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------

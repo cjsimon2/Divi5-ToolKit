@@ -95,6 +95,8 @@ Shifts are weighted by impact fraction (how much of the viewport moved) and dist
 | Loop Builder items shift | Images load with intrinsic dimensions later | Set Aspect Ratio on Loop image module; or set `width`/`height` attributes |
 | Section Divider shifts during load | Divider rendered via JS | Use Divi's native section dividers (rendered server-side) |
 | Animations on scroll | `transition` properties that affect layout | Animate `transform` and `opacity` only |
+| Colors/fonts flash wrong, then correct | Global CSS variables loading late (pre-5.19.1) | Update to 5.19.1+; clear Static CSS |
+| Above-the-fold modules restyle after load on pages using Components | Module base styles deferred on pages with reusable components (pre-5.20) | Update to 5.20+ |
 
 ### Universal CLS fixes
 

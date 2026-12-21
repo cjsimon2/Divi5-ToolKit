@@ -1,6 +1,6 @@
 # Divi 5 CSS Selectors Reference
 
-> **Part of:** the `divi5-css-patterns` skill. See the parent `SKILL.md` for CSS patterns, override strategies, and best practices. Targets Divi 5.13.
+> **Part of:** the `divi5-css-patterns` skill. See the parent `SKILL.md` for CSS patterns, override strategies, and best practices. Targets Divi 5.20.
 
 ## Overview
 
@@ -136,10 +136,28 @@ No new modules, but three changes affect what you can target:
 | Change | Since | What it means for selectors |
 |--------|-------|-----------------------------|
 | Presets emit their CSS classes on the frontend wrapper, merged with the module's own Attributes class | 5.12 | `.et_pb_blurb.preset-card.my-featured` is valid — both classes are present. Before 5.12 the preset class replaced the local one. |
-| Preset custom ID attributes are output on the frontend | 5.13 | `#hero-cta` set in a preset now exists in the DOM. Prefer classes anyway — IDs are unique per page. |
+| Preset custom ID attributes are output on the frontend | 5.13 (reverted in 5.18) | `#hero-cta` set in a preset existed in the DOM on 5.13–5.17 only. **5.18+ omits preset CSS IDs and `id` attributes** — target a preset class instead. |
 | Contact Form `<label>` elements can be shown/hidden via **Show Labels** | 5.13 | Target `.et_pb_contact_form label` only for typography beyond the Label Text controls; never `display: none` them for layout. |
 | Slider swipe-controls bar | 5.13 | New inner elements for slide count / progress / swipe label — inspect in DevTools before styling; most of it is design-controlled. |
 | Migrated Divi 4 Free-Form CSS is emitted on the frontend | 5.13 | `selector`-based rules from migrated pages now work without a Theme Options duplicate. |
+
+## 5.14 – 5.20 Selector Notes (September – December 2026)
+
+One new module (Slot, 5.15) and several changes that affect what you can target. Elegant Themes has **not documented** any Component- or Slot-specific wrapper class — inspect the frontend in DevTools before writing CSS against Components.
+
+| Change | Since | What it means for selectors |
+|--------|-------|-----------------------------|
+| Global modules became **Components**; every setting (including CSS) is shared by default | 5.15 | Module classes render as usual, but a rule added inside a Component hits every instance. For one instance, add a class in an Attributes field made **Editable on Instances** and target that. Never use the instance's order class (`.et_pb_text_0`). |
+| **Slot** module (only inside Components) | 5.15 | Group-like container with its own Attributes (ID, classes), semantic HTML tag, and CSS tab. **Empty Slots output nothing**, so `:empty` selectors won't find them. Inspect a filled Slot for its wrapper class before targeting it. |
+| Deleted components no longer render their instances | 5.19.1 | CSS for a deleted component's markup silently stops matching — check that the component still exists before debugging selectors. |
+| Email Optin and Comments **Show Labels** | 5.14 | Same rule as Contact Form: style real `<label>` elements via Label Text controls; don't toggle them with `display`. |
+| Column Module Elements CSS outranks phone gutter / stacked-width rules | 5.14 | Phone overrides on columns no longer need `!important` to beat block-row gutter rules. |
+| Post Filter / Post Filter Item Module Elements CSS emitted on the frontend | 5.15 | Element-level custom CSS on these modules now reaches the live page. |
+| Menu **Collapsible Mobile Menu** | 5.16 | Nested mobile submenus get native collapse markup — inspect before replacing hand-rolled submenu toggles. |
+| Icon Manager custom icons | 5.17 | Rendering (inline SVG vs font glyph) is undocumented. Existing `.et-pb-icon` rules still apply to native icons; inspect custom ones before styling. |
+| Presets omit CSS IDs and `id` custom attributes | 5.18 | See the 5.13 row above — classes, interactions, and wrapper attributes still emit. |
+| Stacked Option Group Presets publish in authored priority order | 5.20 | Free-Form CSS from stacked presets now cascades in the order shown in the builder (negative priorities included). |
+| Legacy CSS classes restored in Attributes settings; custom HTML attribute merging fixed | 5.20 | Classes that went missing from migrated modules' Attributes are back — re-check selectors you rewrote to work around it. |
 
 ## Free-Form CSS Targeting (Divi 5)
 

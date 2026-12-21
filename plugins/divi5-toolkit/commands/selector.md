@@ -15,7 +15,7 @@ Read `.claude/divi5-toolkit.local.md` if it exists:
 
 ```yaml
 css_prefix: my          # used in the example custom class
-divi_version: "5.13"    # warn if the module is newer than the project's version
+divi_version: "5.20"    # warn if the module is newer than the project's version
 ```
 
 Defaults: `my` and the newest version this plugin documents.

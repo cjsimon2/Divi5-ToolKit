@@ -146,7 +146,7 @@ You have an existing Divi 4 child theme and need to bring it forward.
 
 In `.claude/divi5-toolkit.local.md`:
 ```yaml
-divi_version: "5.13"
+divi_version: "5.20"
 ```
 
 ### Step 2 — Convert the existing CSS file
@@ -597,7 +597,7 @@ The research report tells you what changed. If there are new modules, breaking c
 If a new Divi version came out and you're now targeting it, run `/divi5-toolkit:setup --refresh` (it re-reads the installed version and offers the bump) or edit your config:
 
 ```yaml
-divi_version: "5.13"
+divi_version: "5.20"
 ```
 
 ### Step 4 — Re-validate your existing CSS

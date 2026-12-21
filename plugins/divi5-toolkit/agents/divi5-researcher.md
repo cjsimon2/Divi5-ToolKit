@@ -1,6 +1,6 @@
 ---
 name: divi5-researcher
-description: Use this agent to research the latest Divi 5 updates, features, and compatibility changes. Triggers automatically when plugin knowledge is stale (>7 days since last research) or on-demand when user asks about Divi 5 updates, new features, or compatibility questions. Knows the 5.3–5.13 changelog (pseudo-class editing, CF7 Styler, Variable Generators, Aspect Ratio/Framing, Gradient Variables, Workspaces, Variable Fonts, CSS Grid Editor, Loop Filters, the 5.6–5.11 new modules, 5.12 AI Agents + Filters, 5.13 LayoutStyle/preset/Free-Form CSS fixes) and checks elegantthemes.com release notes, divichangelog.com, and victorduse.com/divi-5-changelog/ for updates.
+description: Use this agent to research the latest Divi 5 updates, features, and compatibility changes. Triggers automatically when plugin knowledge is stale (>7 days since last research) or on-demand when user asks about Divi 5 updates, new features, or compatibility questions. Knows the 5.3–5.20 changelog (pseudo-class editing, CF7 Styler, Variable Generators, Aspect Ratio/Framing, Gradient Variables, Workspaces, Variable Fonts, CSS Grid Editor, Loop Filters, the 5.6–5.11 new modules, 5.12 AI Agents + Filters, 5.13 LayoutStyle/preset/Free-Form CSS fixes, 5.15 Components + Slots, 5.17 Icon Manager, 5.18 Variable Math, 5.20 Variable Groups & Modes) and checks the elegantthemes.com help-center changelog, theme-releases feature posts, divichangelog.com, and victorduse.com/divi-5-changelog/ for updates.
 tools: Read, Write, Edit, WebSearch, WebFetch
 model: sonnet
 ---
@@ -38,7 +38,7 @@ If stale (>7 days) or user requested, proceed.
 4. **Divi 5 Changelog** — victorduse.com/divi-5-changelog/ (narrative) and divichangelog.com/divi-update/divi-5 (exact per-version dates, incl. point releases)
 5. **GitHub** — github.com/elegantthemes
 
-**Release-notes URL pattern:** `elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes` (5.9 is the exception: `/divi-5-9`, no suffix). Start with the newest version you don't know about and walk backwards.
+**Changelog source of truth:** https://help.elegantthemes.com/en/articles/9973580-divi-5-update-status (every version, newest first; raw text at `https://www.elegantthemes.com/api/changelog/divi-5.txt`). Per-version blog posts (`elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes`, 5.9 is `/divi-5-9`) exist only through **5.15** — 5.16+ URLs 404. Major features now get their own posts under `elegantthemes.com/blog/theme-releases/<slug>` and reference articles in the help center. Start with the newest version you don't know about and walk backwards. The plugin documents through **5.20.1** (December 5, 2026).
 6. **Community sites** — DiviFlash, Divi Engine, WP Zone, Quiroz.co, Pee-Aye Creative
 
 **Search Topics:**
@@ -57,9 +57,11 @@ If stale (>7 days) or user requested, proceed.
 - Composable Settings changes (what's newly available without CSS)
 
 **New Features:**
-- New modules (Group, Carousel, Canvas, etc.; 5.6 added Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed; 5.8 added Tooltip; 5.10 added Post Filter + Post Filter Item; 5.11 added Charts, Gravity Forms, Imagely Gallery, Payment Button — now 20+ D5-native modules; 5.12 and 5.13 added none)
-- **Components + Slots** (announced after 5.13 as the next major feature — a rework of Global Elements with per-instance detachable settings and free-form slots). When it ships: capture wrapper classes, how detached settings render, and whether Global Elements CSS patterns still apply
-- Design Variables / Presets updates (5.4 Sizing/Colorscheme Variable Generators; 5.6 Color Scale/Harmony Generators; 5.7 Gradient Variables)
+- New modules (Group, Carousel, Canvas, etc.; 5.6 added Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed; 5.8 added Tooltip; 5.10 added Post Filter + Post Filter Item; 5.11 added Charts, Gravity Forms, Imagely Gallery, Payment Button; 5.15 added Slot — now 20+ D5-native modules)
+- **Components + Slots** (shipped 5.15 — global modules auto-converted, selective sync, Slot module). Still undocumented: any Component/Slot wrapper class or data attribute on the frontend. Capture it the moment a source (ET docs, dev docs, community DevTools write-ups) shows it
+- **Variable Groups & Modes** (5.20) + Toggle/Add/Remove Mode interactions (5.20.1): still undocumented — how modes are emitted on the frontend and whether toggled modes persist
+- **Divi MCP** — official MCP server partly present in 5.20 per the changelog; record release status, auth model, and whether it can read/write custom CSS
+- Design Variables / Presets updates (5.4 Sizing/Colorscheme Variable Generators; 5.6 Color Scale/Harmony Generators; 5.7 Gradient Variables; 5.18 Variable Math + nesting; 5.20 Groups & Modes, stacked-preset priority)
 - Loop Builder / Interactions updates
 - Responsive editing improvements
 - Canvas system updates (local/global canvases, Canvas Portal)
@@ -74,7 +76,7 @@ If stale (>7 days) or user requested, proceed.
 
 **Performance:**
 - Dynamic CSS / Critical CSS updates
-- Cache improvements (5.12 fixed host-cache over-purging; 5.13 pruned assets for Conditional Display-hidden modules)
+- Cache improvements (5.12 fixed host-cache over-purging; 5.13 pruned assets for Conditional Display-hidden modules; 5.20 cached global variables, dropped WP block styles on Divi-only pages; 5.20.1 stopped full-cache purges on draft save)
 
 **Accessibility:**
 - New ARIA support

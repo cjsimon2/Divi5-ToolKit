@@ -5,6 +5,13 @@
    Paste into: Divi > Theme Options > Custom CSS
    Use:        Reference tokens anywhere via `var(--token-name)`
    Scope:      `:root` makes these globally available across all pages
+
+   Divi 5.18+: Number variables can be nested and combined with math
+   (`Base Space * 2`) or wrapped in clamp()/calc()/min()/max() directly
+   in builder fields. If editors work in the builder, mirror the spacing
+   and type scale below as Design Variables so builder values and CSS
+   stay in sync. Don't reference Divi's emitted variable names in CSS —
+   they are internal IDs that can change; use these tokens instead.
    ========================================================================== */
 
 :root {

@@ -21,11 +21,11 @@ auto_validate: true
 
 # Last Research Date
 # Auto-updated by divi5-researcher agent
-last_research: 2026-09-25
+last_research: 2026-12-20
 
 # Divi Version
 # Track which Divi version this project targets
-# Supported: "5.0" through "5.13"
+# Supported: "5.0" through "5.20"
 # 5.3 added: Contact Form 7 module, pseudo-class editing (:checked/:focus/:active),
 #           Nested Option Presets, harmonized form fields
 # 5.4 added: Sizing Variable Generator, Relative Colorscheme Generator
@@ -39,8 +39,15 @@ last_research: 2026-09-25
 # 5.11 added: Charts, Gravity Forms, Imagely Gallery, Payment Button modules
 # 5.12 added: AI Agents, backdrop blur/invert/sepia Filters, presets emit classes on frontend
 # 5.13 added: LayoutStyle unit parity, migrated Free-Form CSS on frontend, Contact Form Show Labels
+# 5.14 added: Show Labels on Email Optin/Comments, Column CSS beats phone gutter rules
+# 5.15 added: Components + Slot module (global modules became Components)
+# 5.16 added: multi-select/bulk editing, Menu Collapsible Mobile Menu
+# 5.17 added: Icon Manager (custom SVG/icon-font collections), WOFF2 native icons
+# 5.18 added: Variable Math + nested variables (calc/clamp in fields), presets omit CSS IDs
+# 5.19 added: Divi Notes; 5.19.1 Static positioning option
+# 5.20 added: Variable Groups & Modes, stacked-preset priority fix; 5.20.1 Toggle Mode interactions
 # Tip: /divi5-toolkit:setup reads this from wp-content/themes/Divi/style.css
-divi_version: "5.13"
+divi_version: "5.20"
 
 # Project Design Tokens (optional)
 # Define your project's CSS variable prefix

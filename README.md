@@ -2,7 +2,7 @@
 
 The first Claude Code plugin for Divi 5 development. Validates CSS compatibility, generates Divi-ready code, scaffolds page sections, audits project health, checks accessibility, audits Core Web Vitals performance, diagnoses symptoms, learns from errors, and stays current with Divi 5 updates — all powered by Claude instead of GPT-3.5.
 
-**For Divi 5.13+** (11 new modules since 5.6 — Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Imagely Gallery, Payment Button — plus Gradient Variables, Variable Fonts, CSS Grid Editor, Loop Filters, Aspect Ratio/Framing, Variable Generators, pseudo-class editing, Composable Settings, Canvas system, Loop Builder)
+**For Divi 5.20+** (12 new modules since 5.6 — Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Imagely Gallery, Payment Button, Slot — plus Components, Variable Groups & Modes, Variable Math, Icon Manager, Gradient Variables, Variable Fonts, CSS Grid Editor, Loop Filters, Aspect Ratio/Framing, Variable Generators, pseudo-class editing, Composable Settings, Canvas system, Loop Builder)
 
 ## Why This Exists
 
@@ -119,7 +119,7 @@ Internal docs:
 
 ### Module Library
 - 40+ built-in modules with complete selector reference
-- 20+ D5-native modules: Group, Carousel Group, Before/After Image, Canvas Portal, Dropdown, Icon List, Link, Lottie, Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed (5.6), Tooltip (5.8), Post Filter + Post Filter Item (5.10), Charts, Gravity Forms, Imagely Gallery, Payment Button (5.11)
+- 20+ D5-native modules: Group, Carousel Group, Before/After Image, Canvas Portal, Dropdown, Icon List, Link, Lottie, Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed (5.6), Tooltip (5.8), Post Filter + Post Filter Item (5.10), Charts, Gravity Forms, Imagely Gallery, Payment Button (5.11), Slot (5.15, inside Components)
 - Contact Form 7 Styler (5.3)
 - 17+ WooCommerce product modules
 
@@ -137,6 +137,8 @@ Internal docs:
 - 4-tier Preset hierarchy (Option Group, Element, Stacked, Nested)
 - Composable Settings — enable any option on any sub-element
 - Variable Fonts + advanced typography controls (5.9), visual CSS Grid Editor (5.9)
+- Components + Slots (5.15) — global modules as Components with per-instance selective sync
+- Icon Manager (5.17), Variable Math + nested variables in `calc()`/`clamp()` (5.18), Variable Groups & Modes with Toggle Mode interactions (5.20)
 - CSS custom properties fully supported
 
 ### Responsive Design
@@ -158,7 +160,7 @@ Internal docs:
 - WooCommerce styling problems
 - Divi 4 to 5 migration patterns
 - Debugging with Safe Mode, DevTools, D5 Dev Tool
-- Divi 5.2–5.13 bug fix history (transform corruption, box-shadow hover, loop CSS, linter false positives, cache-related style loss, preset-class override, migrated Free-Form CSS, and the per-version fixes documented in the compatibility skill)
+- Divi 5.2–5.20 bug fix history (transform corruption, box-shadow hover, loop CSS, linter false positives, cache-related style loss, preset-class override, migrated Free-Form CSS, the 5.15 Components conversion, 5.18 preset-ID omission, 5.20 stacked-preset priority, and the per-version fixes documented in the compatibility skill)
 
 ### CSS Example Library
 - **Button Variants** — primary, secondary, outline, sizes
@@ -226,7 +228,7 @@ Key settings:
 validation_mode: advisory             # "advisory" (warnings) or "strict" (blocking errors)
 default_format: theme-options         # "theme-options" | "code-module" | "child-theme" | "free-form"
 auto_validate: true                   # validate CSS files automatically after Write/Edit
-divi_version: "5.13"                  # target Divi version — set by /setup, read by most commands
+divi_version: "5.20"                  # target Divi version — set by /setup, read by most commands
 css_prefix: my                        # your custom CSS class prefix
 active_breakpoints:                   # which of Divi 5's 7 breakpoints to use
   - phone
@@ -388,9 +390,21 @@ divi5-toolkit/                            # ← repo root + marketplace root
 
 ## Changelog
 
-### Unreleased
+### v2.6.0 (December 20, 2026)
 
+- **Knowledge base caught up to Divi 5.20.1** (December 5, 2026) from 5.13.1 — 13 releases. Elegant Themes stopped publishing per-version release-notes posts after 5.15, so this refresh is built from the help-center changelog, the theme-releases feature posts, and the help-center reference articles:
+  - **5.14 (September 28):** beta phases declared over; Show Labels on Email Optin + Comments; Post Slider swipe controls; Column Module Elements CSS now beats phone gutter/stacked-width rules; Theme Options CSS no longer loads in the builder's top window; sticky-state CSS on CPT pages. 97 fixes.
+  - **5.15 (October 9):** **Components + Slots** — global modules auto-converted to Components (detached settings now inherit the component value instead of rendering empty), new **Slot** module, selective sync ("Make Editable on Instances"), nested components, Components Manager. 89 fixes; 5.15.1 on October 10.
+  - **5.16 (October 16):** multi-select + bulk editing; Menu **Collapsible Mobile Menu**. **5.17 (October 22):** **Icon Manager** (custom SVG / icon-font collections), native icons as WOFF2.
+  - **5.18 (October 27):** **Variable Math**, nested variables, variables inside `calc()`/`clamp()`/`min()`/`max()` in builder fields; presets stop emitting CSS IDs / `id` attributes (reverses 5.13). 5.18.1/5.18.2 fixed Theme Additional CSS skipping TB layout styles and SVG hover fill/stroke.
+  - **5.19 (November 6):** Divi Notes (builder-only); MultiView/Waypoints scripts pruned. **5.19.1 (November 18):** **Static** positioning, deleted components stop rendering their instances, late global CSS variables FOUC fixed.
+  - **5.20 (December 3):** **Variable Groups & Modes**; stacked Option Group Presets publish in authored priority order; global variables + Customizer typography cached; WP block styles dropped on Divi-only pages; no image download at breakpoints where the image is removed; layout-import CSS sanitization fix. **5.20.1 (December 5):** **Toggle / Add / Remove Mode** interaction actions (native light/dark switching).
+  - css-patterns skill: 5.14–5.20 builder-first sections, Slot in the module table, Variable Math and Variable Modes subsections, preset-priority note. Compatibility skill: 9 new Composable Settings rows, 6 new Common Issues, "Fixed in 5.14" through "Fixed in 5.20" histories, 6 new error-reference rows (and the preset-ID row corrected), Components migration note. Performance skill: 5.14–5.20 frontend changes (block-styles dequeue snippet now counter-productive, WOFF2 icons, script pruning, caching). Selector reference: 5.14–5.20 notes (Components, Slot, preset-ID reversal). `dark-mode.css` and `design-tokens.css` headers point to Variable Modes and Variable Math first. `font-loading.css` icon section mentions the Icon Manager.
+  - Still undocumented by Elegant Themes, and flagged as open questions in `/research` and the researcher agent: Component/Slot frontend wrapper classes, how Variable Modes are emitted, whether Variable Math emits native `calc()`, Icon Manager rendering, and release status of the official Divi MCP server.
+- **Research process:** `/research`, the researcher agent, and CLAUDE.md now use the help-center changelog (`help.elegantthemes.com/en/articles/9973580-divi-5-update-status`) as the source of truth, since `divi-5-<major>-<minor>-release-notes` URLs 404 from 5.16 on.
+- **Docs:** six new troubleshooting entries (Components conversion, preset-ID omission, preset priority change, Theme Options CSS in the builder, Variable Modes not switching colors, block styles on 5.20). `/diagnose` routes the new version-gated bugs. `docs/configuration.md` adds 5.14–5.20 rows.
 - **Knowledge:** new "Page content or layout disappeared" recovery entry in the compatibility skill, verified against Elegant Themes' Divi 5 recovery guide and Migrator docs. Divi 5 stores the layout in `post_content` as block markup, so WordPress Revisions can restore it; the builder History panel is session-only; Theme Builder layouts live in their own `et_*_layout` posts. `/diagnose` routes "content disappeared" symptoms to it; matching `docs/troubleshooting.md` entry added.
+- **Config:** template default `divi_version` bumped `"5.13"` → `"5.20"`; `last_research` bumped to `2026-12-20`. All agents and commands reference 5.20 as current. No breaking changes.
 
 ### v2.5.0 (September 25, 2026)
 

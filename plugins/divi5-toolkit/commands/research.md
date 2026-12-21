@@ -26,7 +26,7 @@ If more than 7 days old or user explicitly requested, proceed with research.
 4. **Divi 5 Changelog** — https://victorduse.com/divi-5-changelog/ and https://www.divichangelog.com/divi-update/divi-5 (exact per-version dates)
 5. **Divi GitHub Repos** — https://github.com/elegantthemes
 
-Official release notes follow `elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes` (5.9 is the exception: `/divi-5-9`). The plugin currently documents through **5.13.1** — start from the next version up.
+**Source of truth for versions:** the help-center changelog at https://help.elegantthemes.com/en/articles/9973580-divi-5-update-status (full per-version lists, newest first; raw text at `https://www.elegantthemes.com/api/changelog/divi-5.txt`). Elegant Themes published per-version blog posts at `elegantthemes.com/blog/divi-resources/divi-5-<major>-<minor>-release-notes` only through **5.15** (5.9 is `/divi-5-9`); from 5.16 on those URLs 404 and major features get their own posts at `elegantthemes.com/blog/theme-releases/<slug>` (e.g. `components-slots`, `icon-manager`, `variable-math`, `divi-notes`), with how-to articles under `/blog/divi-resources/`. Feature reference docs live in the help center (e.g. articles on Components and the Slot module). The plugin currently documents through **5.20.1** (December 5, 2026) — start from the next version up.
 
 ### Community Sources
 - **Divi Engine** — https://diviengine.com
@@ -55,9 +55,9 @@ Official release notes follow `elegantthemes.com/blog/divi-resources/divi-5-<maj
 - Builder field changes?
 
 ### Topic 2: New Features
-- New modules added? (5.6 added Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed; 5.8 Tooltip; 5.10 Post Filter + Post Filter Item; 5.11 Charts, Gravity Forms, Imagely Gallery, Payment Button — total now 20+ D5-native modules; 5.12/5.13 added none)
-- Has **Components + Slots** (announced after 5.13) shipped? If so, document wrapper classes and how detached per-instance settings render
-- New design options (e.g., 5.5 Aspect Ratio/Framing, 5.4 Sizing/Colorscheme Variable Generators, 5.6 Color Scale/Harmony Generators, 5.7 Gradient Variables + text effects, 5.9 Variable Fonts + CSS Grid Editor, 5.12 backdrop-blur/invert/sepia Filters, 5.13 Contact Form Show Labels + Slider swipe controls)?
+- New modules added? (5.6 added Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed; 5.8 Tooltip; 5.10 Post Filter + Post Filter Item; 5.11 Charts, Gravity Forms, Imagely Gallery, Payment Button; 5.15 Slot — total now 20+ D5-native modules; 5.12–5.14 and 5.16–5.20 added none)
+- **Open questions from the 2026-12-20 refresh** — answer these if any source now documents them: (1) does a Component instance or the Slot module add a wrapper class / data attribute on the frontend (5.15)? (2) how are Variable Modes emitted — scoped custom properties, classes, or data attributes — and do Toggle Mode interactions persist the visitor's choice (5.20 / 5.20.1)? (3) does Variable Math emit native `calc()`/`clamp()` with `var()` references or resolved static values (5.18)? (4) do Icon Manager custom icons render as inline SVG or font glyphs, and are unused icons loaded (5.17)? (5) has the official **Divi MCP** server shipped (pieces appeared in 5.20)?
+- New design options (e.g., 5.5 Aspect Ratio/Framing, 5.4 Sizing/Colorscheme Variable Generators, 5.6 Color Scale/Harmony Generators, 5.7 Gradient Variables + text effects, 5.9 Variable Fonts + CSS Grid Editor, 5.12 backdrop-blur/invert/sepia Filters, 5.13 Contact Form Show Labels + Slider swipe controls, 5.16 Collapsible Mobile Menu, 5.17 Icon Manager, 5.18 Variable Math, 5.19.1 Static positioning, 5.20 Variable Groups & Modes)?
 - New breakpoints or responsive tools?
 - Performance improvements?
 - Interactions and animation updates?

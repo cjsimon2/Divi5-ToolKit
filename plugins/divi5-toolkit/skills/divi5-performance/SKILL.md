@@ -1,12 +1,12 @@
 ---
 name: Divi 5 Performance
-description: Use this skill when optimizing Divi 5 site performance, improving Core Web Vitals (LCP, INP, CLS), reducing render-blocking CSS, working with Divi's Critical CSS / Dynamic CSS / Inline Stylesheet system, configuring font loading (WOFF2, preload, font-display, variable fonts from 5.9), lazy-loading background images, preloading above-the-fold images, debugging slow Divi pages, or auditing cache-plugin interactions (WP Rocket RUCSS, LiteSpeed, Autoptimize, Perfmatters). Covers Divi 5's per-page component CSS, the 5.5 Aspect Ratio for CLS prevention, the 5.10 native below-the-fold lazy loading and deferred local videos, and the per-module helper class pattern for lazy-loading.
+description: Use this skill when optimizing Divi 5 site performance, improving Core Web Vitals (LCP, INP, CLS), reducing render-blocking CSS, working with Divi's Critical CSS / Dynamic CSS / Inline Stylesheet system, configuring font loading (WOFF2, preload, font-display, variable fonts from 5.9), lazy-loading background images, preloading above-the-fold images, debugging slow Divi pages, or auditing cache-plugin interactions (WP Rocket RUCSS, LiteSpeed, Autoptimize, Perfmatters). Covers Divi 5's per-page component CSS, the 5.5 Aspect Ratio for CLS prevention, the 5.10 native below-the-fold lazy loading and deferred local videos, the 5.17 WOFF2 native icons, the 5.19 MultiView/Waypoints script pruning, the 5.20 frontend caching of global variables, automatic removal of WordPress block styles on Divi-only pages and skipped per-breakpoint image downloads, and the per-module helper class pattern for lazy-loading.
 user-invocable: false
 ---
 
 # Divi 5 Performance Optimization
 
-**Divi 5 Version:** 5.13.1 (September 2026)
+**Divi 5 Version:** 5.20.1 (December 2026)
 **Core Web Vitals targets:** LCP < 2.5s, INP < 200ms, CLS < 0.1
 
 ## Overview
@@ -42,6 +42,19 @@ On 5.10+, verify the built-in deferral covers your case before adding the Inters
 - **5.13:** modules hidden by **Conditional Display** no longer contribute frontend runtime JS or extracted-font webfont loads. If you were manually dequeueing module scripts or fonts for logged-out/device-specific variants, that workaround is redundant on 5.13+.
 - **5.12:** saving a page or opening the Visual Builder no longer purges the *entire* third-party page cache on Cloudways-style hosts, and WooCommerce product saves no longer clear Divi's CSS cache each time (this was causing bulk-edit timeouts). Editors on busy sites should update.
 - **5.12:** Charts module frontend JS bundle shrank (validation removed from the Chart.js config parse path).
+
+### 5.14 – 5.20 frontend performance changes
+
+Check `divi_version` before recommending a manual optimization — several common snippets are now redundant or counter-productive:
+
+- **WordPress block styles (5.20):** Divi drops the unnecessary WordPress block stylesheets on pages that contain only Divi content. A blanket `wp_dequeue_style( 'wp-block-library' )` snippet in a child theme is redundant on those pages and **breaks** pages that mix Gutenberg blocks with Divi — remove it on 5.20+ and let Divi decide per page.
+- **Images hidden at a breakpoint (5.20):** Image modules no longer download the desktop image at breakpoints where the image was removed, and responsive images need fewer attachment lookups. CSS `display: none` on an image still downloads it — remove the image per breakpoint in the builder instead.
+- **Global variables + Customizer typography (5.20):** cached on the frontend; global variable styles are no longer regenerated on cached pages. Stale/missing generated CSS cache files now self-recover, and overlapping requests no longer restore outdated styles.
+- **Late global CSS variables (fixed 5.19.1):** a flash of incorrect frontend styles (wrong colors/fonts, then correct) came from global CSS variables loading late. 5.20 also fixed above-the-fold module base styles being deferred on pages with reusable components (a CLS source) and Testimonial layouts breaking while deferred styles loaded.
+- **Scripts (5.19):** MultiView and Waypoints scripts are no longer loaded where they aren't needed; pages whose modules share presets load faster. 5.18.2 stopped Blog listings from making Spotify embed requests.
+- **Icons (5.17):** native Divi icons ship as WOFF2. Custom icons belong in the **Icon Manager** (SVG or WOFF2/WOFF/TTF/OTF imports) rather than a separately enqueued third-party icon-font stylesheet; ET hasn't documented whether only used icons are loaded, so confirm in the Network panel.
+- **Cache purging (5.20.1):** opening Add Page or saving a draft no longer triggers a full-cache purge; Theme Builder layouts do fewer role checks for logged-out visitors.
+- **Maps (5.14, 5.20):** Map modules no longer fail with Critical CSS enabled when a body Map and a Theme Builder Map share a parser ID; the `loading=async` Google Maps API console warning is fixed; pins moved to Advanced Markers.
 
 ## Core Web Vitals: What Hurts You in Divi 5
 

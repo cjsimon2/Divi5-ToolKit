@@ -1,12 +1,12 @@
 ---
 name: Divi 5 Compatibility
-description: Use this skill when validating CSS for Divi 5 / Divi 5.13 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing settings to prevent CLS, using the 5.3 pseudo-class editing modes (:checked / :focus / :active) instead of custom CSS, the 5.4 Sizing Variable Generator and Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters and AI Agents, the 5.13 LayoutStyle unit coverage, preset-class and migrated Free-Form CSS fixes, the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Payment Button, Imagely Gallery), Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, recovering missing or deleted Divi 5 page content (WordPress Revisions vs the builder History panel), or fixing "styles not working" / "button override not working" / "static CSS cache" issues. Provides compatibility rules, validation patterns, specificity fixes, composable settings alternatives, version-specific bug fix history, and a full error-message reference.
+description: Use this skill when validating CSS for Divi 5 / Divi 5.20 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing settings to prevent CLS, using the 5.3 pseudo-class editing modes (:checked / :focus / :active) instead of custom CSS, the 5.4 Sizing Variable Generator and Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters and AI Agents, the 5.13 LayoutStyle unit coverage, preset-class and migrated Free-Form CSS fixes, the 5.15 Components + Slot module (global modules converted to Components, detached settings now inherit), the 5.18 preset-ID omission and Variable Math, the 5.20 stacked-preset priority fix and Variable Groups & Modes, the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Payment Button, Imagely Gallery), Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, recovering missing or deleted Divi 5 page content (WordPress Revisions vs the builder History panel), or fixing "styles not working" / "button override not working" / "static CSS cache" issues. Provides compatibility rules, validation patterns, specificity fixes, composable settings alternatives, version-specific bug fix history, and a full error-message reference.
 user-invocable: false
 ---
 
 # Divi 5 Compatibility Reference
 
-**Divi 5 Version:** 5.13.1 (September 18, 2026 — Divi 5.0 released February 26, 2026; weekly release cadence)
+**Divi 5 Version:** 5.20.1 (December 5, 2026 — Divi 5.0 released February 26, 2026; weekly-to-biweekly release cadence)
 **Architecture:** React 18, no Shadow DOM, standard DOM with `et_pb_*` classes
 **Key recent additions:**
 - 5.2 — Composable Settings (toggle any design option on any sub-element)
@@ -21,7 +21,14 @@ user-invocable: false
 - 5.11 — Charts, Gravity Forms, Imagely Gallery, Payment Button modules; flexbox `alignItems` CSS classes on Column/Section/Row/Group
 - 5.12 — AI Agents (natural-language builder automation), backdrop blur / invert / sepia Filters, module presets now emit CSS classes + attributes on the frontend wrapper, WordPress 7.1 block-editor compatibility
 - 5.13 — Maintenance release: expanded LayoutStyle unit coverage (display, gaps, flex), migrated Divi 4 Free-Form CSS now applies on the frontend, Contact Form **Show Labels** option, Slider swipe-controls bar, four security fixes. 5.13.1 refreshed Divi AI models
-- **Announced next:** Components + Slots (a rework of Global Elements with per-instance detachable settings and free-form slots), more modules, AI improvements
+- 5.14 — Declared production-ready; Show Labels on Email Optin + Comments; Column Module Elements CSS beats phone gutter/stacked-width rules; Theme Options CSS no longer loads in the builder's top window
+- 5.15 — **Components + Slots**: global modules became Components (auto-converted), new **Slot** module, selective sync ("Make Editable on Instances"), nested components, Components Manager
+- 5.16 — Multi-select + bulk editing; Menu **Collapsible Mobile Menu** for nested submenus
+- 5.17 — **Icon Manager** (custom SVG / icon-font collections); native icons ship as WOFF2
+- 5.18 — Variable Math, nested variables, variables inside `calc()`/`clamp()`/`min()`/`max()`; presets stop emitting CSS IDs / `id` attributes (duplicate-ID fix). 5.18.1/5.18.2 point fixes
+- 5.19 — Divi Notes (builder-only); MultiView/Waypoints scripts no longer loaded needlessly. 5.19.1 added **Static** positioning and stopped rendering instances of deleted components
+- 5.20 — **Variable Groups & Modes**; stacked Option Group Presets publish in authored priority order; global variables cached; WP block styles dropped on Divi-only pages; layout-import CSS sanitization fix. 5.20.1 (December 5) added **Toggle / Add / Remove Mode** interaction actions
+- **In testing:** an official Divi MCP server (5.20 changelog references Divi MCP image uploads; full release not yet announced)
 
 ## CSS Feature Support
 
@@ -265,6 +272,36 @@ body .et_pb_button:hover {
 **Cause:** Content-area backgrounds in TB header/footer layouts leaked into the page body. Fixed in 5.13.
 **Fix:** Update to 5.13+. Workaround on older versions: move the background from the layout's content area to the section inside the header/footer template.
 
+### Issue: A global module looks different after updating to 5.15+
+**Symptom:** After the 5.15 update, an instance of a former global module shows the shared design where it used to show nothing (e.g., an unsynced background or font now matches the original).
+**Cause:** 5.15 converted global modules to Components. Before 5.15, unsyncing a setting left it **empty**; now a detached setting **inherits the component's value** until you override it.
+**Fix:** Open the instance and set an explicit local value on the setting (it is already "Editable on Instances"). Don't add CSS to blank it out — the local value survives regenerations, CSS doesn't track per-instance state.
+
+### Issue: Custom CSS on one component instance changes every instance (5.15+)
+**Symptom:** Free-Form or Module Elements CSS added to a module inside a Component appears on every page that uses the Component.
+**Cause:** Every setting in a Component — including its CSS — is shared by default.
+**Fix:** Either make that setting editable per instance (hover the label → link icon → **Make Editable on Instances**), or put a per-instance class in an editable Attributes field and scope a Theme Options / child-theme rule to that class. Don't use the instance's order class (`.et_pb_text_0`) as the handle.
+
+### Issue: Selector for a preset-defined CSS ID matches nothing (5.18+)
+**Symptom:** `#hero-cta` was set in a module preset; the rule worked on 5.13–5.17 and stopped matching after updating.
+**Cause:** 5.13 started emitting preset CSS IDs; 5.18 deliberately omits preset CSS IDs and `id` custom attributes (a preset applied to two modules produced duplicate DOM IDs). Presets still emit classes, interactions, and wrapper attributes.
+**Fix:** Set the ID on the module itself (Advanced > Attributes), or — better — target a class from the preset.
+
+### Issue: Preset cascade order changed after updating to 5.20
+**Symptom:** With several Option Group Presets stacked on one element, a different preset's value (or Free-Form CSS) now wins.
+**Cause:** Before 5.20, published CSS for stacked Option Group Presets could ignore the authored priority (especially negative priority values). 5.20 publishes in authored order.
+**Fix:** Reorder the stacked presets so the intended one has priority, then remove any `!important` or specificity hacks added to fight the old order.
+
+### Issue: Theme Options Custom CSS no longer styles the Visual Builder interface (5.14+)
+**Symptom:** CSS in Theme Options that adjusted the builder chrome (panels, toolbar) stopped applying after 5.14.
+**Cause:** By design — Theme Options Custom CSS no longer loads in the builder's top window, only in the page canvas.
+**Fix:** Nothing to fix for page styling. For builder-UI customization use Workspaces (5.8+) or a small admin-only stylesheet enqueued by the child theme.
+
+### Issue: Colors don't switch when a Variable Mode changes (5.20+)
+**Symptom:** A section set to a dark mode (or toggled by a Toggle Mode interaction) switches some colors but not others.
+**Cause:** Only values bound to variables in the moded group follow the mode. Hard-coded hex values — in builder fields or in custom CSS — don't.
+**Fix:** Replace the fixed value with the variable (right-click → Convert to Variable). For custom CSS that must follow modes, keep it minimal and verify the frontend mechanism in DevTools first; ET hasn't documented how modes are emitted.
+
 ### Issue: Header/menu layout breaks after clearing Static CSS (5.6, field-verified 2026-06-12)
 **Symptom:** A previously centered header menu (e.g., `inline_centered_logo` style) packs to the left on every page immediately after clearing the Static CSS cache. No custom CSS touches the menu.
 **Cause:** Regeneration re-emits the template's flex layout CSS using current defaults (`justify-content: start`). Modules configured before Divi exposed explicit Flex options (or left at "default") inherited centering implicitly; the regenerated CSS doesn't reproduce it. Diagnostic signature: `.et_pb_menu_inner_container` computes `justify-content: start` and `.et_pb_menu__wrap` computes `flex: 0 1 auto` while the stylesheet still contains `flex: 1 1 auto` for it.
@@ -303,6 +340,7 @@ body .et_pb_button:hover {
 - Cart/checkout pages may lose formatting after updates.
 - Product **bulk edit** timing out (pre-5.12): Divi cleared its CSS cache on every product save. Fixed in 5.12.
 - Variation image switching in Theme Builder responsive layouts (fixed 5.12); Woo Products modules blank when editing shop/archive templates in the frontend Theme Builder (fixed 5.13).
+- 5.14–5.20: first-time Product/Cart/Checkout templates use Divi 5 Flex defaults (5.14); guest checkout creating an account when unchecked (5.14); Loop Builder Add To Cart honors the archive AJAX setting (5.15.1); Shop page built with Divi showing blank, sale badges over mobile header dropdowns (5.18.1); loop prices follow tax display settings (5.19.1); featured/sale filters on product loops, Woo Cart Products Update button styles (5.20); Woo Product Tabs rendering empty (5.20.1).
 - **Fix:** Disable Dynamic CSS in Divi Theme Options > Performance. Divi 5 offers native Woo Cart and Checkout modules.
 
 ## Divi 4 to Divi 5 Migration
@@ -312,6 +350,7 @@ body .et_pb_button:hover {
 - HTML structure changes — CSS selectors may break
 - CSS ID & Classes field → Attributes panel (Advanced tab)
 - Custom JS targeting Divi 4 DOM may fail
+- Divi 5 global modules became **Components** in 5.15 (automatic; detached settings now inherit the component's value instead of rendering empty)
 - Third-party D4 modules load in backward-compatibility mode (full D4 framework)
 
 ### Migration Checklist
@@ -349,7 +388,7 @@ body .et_pb_button:hover {
 ### D5 Dev Tool
 - [github.com/elegantthemes/d5-dev-tool](https://github.com/elegantthemes/d5-dev-tool) — debugging modal for the Visual Builder
 
-## Composable Settings Compatibility (Divi 5.2+ through 5.13)
+## Composable Settings Compatibility (Divi 5.2+ through 5.20)
 
 Composable Settings let you enable any design option for any module sub-element directly in the builder. Before reaching for custom CSS, check if the styling can be achieved natively:
 
@@ -378,11 +417,20 @@ Composable Settings let you enable any design option for any module sub-element 
 | Hiding/showing Contact Form `<label>` elements with CSS | Contact Form > Show Labels toggle (+ Label Text styles now apply) | 5.13 |
 | Custom slide counter / progress bar CSS on Sliders | Slider swipe-controls bar (formatted counts, segmented progress, swipe label) | 5.13 |
 | `display` / `gap` / flex unit tweaks via custom CSS | LayoutStyle emits the full unit set for display, gaps, and flex | 5.13 |
+| Showing/hiding Email Optin or Comments labels with CSS | Show Labels toggle on Email Optin + Comments | 5.14 |
+| Custom slide counter / progress CSS on Post Sliders | Post Slider swipe-controls bar | 5.14 |
+| Per-instance CSS overrides on a global module | Component selective sync ("Make Editable on Instances") or a Slot | 5.15 |
+| Accordion-style mobile submenu CSS/JS | Menu > Collapsible Mobile Menu | 5.16 |
+| Custom icon font `@font-face` + `.et-pb-icon` `content` overrides | Icon Manager (import SVGs or WOFF2/WOFF/TTF/OTF icon fonts) | 5.17 |
+| Per-element `clamp()` / `calc()` fluid sizing in custom CSS | Number variables + Variable Math in builder fields (`clamp([Min], 7vw, [Max])`) | 5.18 |
+| `position: static !important` to undo a module's positioning | Position > Static option | 5.19.1 |
+| Class-toggle dark mode (`.dark-mode` + JS) / alternate brand themes | Variable Groups & Modes + Toggle / Add / Remove Mode interactions | 5.20 / 5.20.1 |
+| Dropdown menu animation CSS | Dropdown module menu animation options | 5.20 |
 
 **When CSS is still needed:**
 - Complex selectors (`:has()`, sibling combinators, attribute selectors)
 - Pseudo-elements (`::before`, `::after`) beyond what Free-Form CSS offers
-- `@media` queries for preference queries (`prefers-reduced-motion`, `prefers-color-scheme`)
+- `@media` queries for preference queries (`prefers-reduced-motion`, `prefers-color-scheme` — Variable Modes are assigned manually or by interaction, not by OS preference)
 - Custom `@keyframes` animations
 - Cross-element relationships
 - Canvas/popup styling
@@ -480,6 +528,60 @@ If a user reports one of these symptoms, check whether their Divi version predat
 - Visual Builder on WordPress VIP (CodeMirror styles from blocked `node_modules` URLs)
 - Security: SSRF in Divi Cloud token refresh and layout export, unsanitized text-effects image-fill values reaching generated CSS, non-admins changing site-wide AI defaults
 
+### Fixed in 5.14 (September 28, 2026 — 97 fixes; beta phases declared over)
+- Column Module Elements custom CSS now overrides the responsive block-row gutter and stacked-width rules on phone layouts (including default-flex block rows)
+- Theme Options Custom CSS no longer loads in the Visual Builder's top window (stopped restyling the builder UI)
+- Sticky-state Custom CSS overrides now apply on custom post type pages
+- Block Row gutter widths ignored on the frontend when another Row used an Element Preset with a different gutter
+- Parallax backgrounds jumping with transform animations; Circle Counter spacing in flex layouts; Image module SVG logos with height/max-height
+- Blog image height applied to the wrapper; Blurb grid column styles applied twice; Contact Form Small Caps styling input text instead of labels
+- Google variable fonts (e.g., Playfair Display) rendering a fake italic instead of the true italic
+- Element Preset background image disappearing with a gradient; Visibility staying enabled after removing a preset
+- Map modules failing on the frontend with Critical CSS enabled when a body Map and a Theme Builder Map shared a parser ID
+- Theme Builder: global modules removed from body layouts during Divi 5 migration; saves failing on sites with many presets
+- Security: unescaped Tabs titles, Testimonial portrait URLs reaching inline background styles, Audio cover stored XSS, contributor shortcode execution via builder AJAX
+
+### Fixed in 5.15 (October 9, 2026 — 89 fixes; 5.15.1 on October 10)
+- Global modules became Components (automatic conversion); detached attributes inherit the component's defaults
+- Frontend Module Elements custom CSS output for Post Filter and Post Filter Item
+- Background Patterns and Masks not rendering from Element Presets or Background Option Group Presets; preset-inherited background blend modes
+- Frontend styles breaking when a spacing value contained an invalid character
+- Custom z-index ignored while sticky; Row sticky background colors inside a sticky Section
+- Post Carousel item title composable settings applied to the module wrapper; Group Carousel equal-height now always emits its flex rules
+- Gallery Slider Image Design styles (width, alignment, border, box shadow) now render on the photos; inline SVG stroke color/width in SVG and Code modules
+- 5.15.1: Blurb justify-content with min-height/height; Pricing Tables Vertical Gap 0; Tooltip stays with its target on scroll; Contact Form mail-header injection (security)
+
+### Fixed in 5.16 – 5.17 (October 16 and 22, 2026)
+- 5.16: Tabs backgrounds not filling module height; Tabs child parallax jumping; fluid variable previews showing endpoints in the wrong Clamp Min/Max columns
+- 5.17: native icons switched to WOFF2; Button Option Group preset spacing restored on standalone Buttons; Gallery grid images too small on tablet/phone with gutter width 1; SVG module Sticky-state graphic; Theme Builder animated absolutely-positioned sections disappearing on tablet/phone; Vimeo empty space from fluid-wrapper padding; unsafe custom attributes applied by preset interactions (security)
+
+### Fixed in 5.18 (October 27, 2026; 5.18.1 October 28; 5.18.2 November 2)
+- Presets omit CSS IDs and `id` custom attributes on the frontend wrapper (duplicate-ID fix); classes, interactions, and wrapper attributes still emitted
+- Parallax background blend mode applies to the parallax element; Conical gradients gained the missing Gradient Position control
+- Sticky-state Custom CSS for Menu / Fullwidth Menu inside sticky parents; Filterable Portfolio custom CSS for filters and images
+- Contact Form grid applying the column layout twice; Menu font size ignoring the Customizer body text size
+- Security: stored XSS via Tabs titles; custom HTML event handlers from global presets appearing on unrelated modules; contributors changing the default color palette
+- 5.18.1: Theme Additional CSS loading a second stylesheet that skipped Theme Builder layout styles; background images disappearing under a global gradient; local heading underline styles not overriding presets; nested Icon modules inheriting the parent icon font; users who could edit posts publishing a TB layout over the global header/footer (security)
+- 5.18.2: SVG module hover fill/stroke applied to the whole SVG; Responsive Video aspect ratio lost after orientation change; gradient directions using Number variables; default row presets overriding local width
+
+### Fixed in 5.19 (November 6, 2026; 5.19.1 November 18)
+- Accordion/Toggle body text color overrides; transform transitions with hover borders; CTA ignoring a Button group preset icon
+- Image module Force Fullwidth ignoring Tablet/Phone overrides; button backgrounds with gradient text effects; gradient variable names in module settings
+- Module-level flash of incorrect frontend styles; orphaned Slot modules after detaching Components
+- Unnecessary MultiView and Waypoints script loading removed; deprecated jQuery `resize` bindings replaced
+- 5.19.1: **Static** positioning option added; deleted components no longer render local instances; flash of incorrect styles from global CSS variables loading late; cleared transform values generating invalid CSS that blocked other transforms; entrance animations conflicting with native CSS sticky; Element presets overriding Option Group Presets; duplicate section CSS from overlapping default presets; background images vanishing when saved parallax settings omit an enabled value
+
+### Fixed in 5.20 (December 3, 2026; 5.20.1 December 5)
+- Stacked Option Group Presets (including Free-Form CSS) publish in authored priority order, negative priorities included
+- Published preset CSS targeting for Link wrappers; Button / Box Shadow / Position / Sticky Position / Transform / Border / Accordion Body Text preset inheritance
+- Legacy CSS classes missing from Attributes settings restored; custom HTML attribute merging; stray render attributes removed from Button presets
+- Stale or missing generated CSS cache files recovered; overlapping requests no longer restore outdated styles; global variable styles no longer regenerated on cached pages
+- Above-the-fold module base styles deferred on pages with reusable components; Testimonial layouts breaking while deferred styles load
+- Sticky controls at extra responsive breakpoints; SVG module stroke width/color; Number Counter default colors; Japanese locale requesting retired Google Fonts
+- Accessibility: Blurb icon links get readable names; Group Carousel arrows respond to Enter/Space
+- Security: layout imports bypassing uploaded-CSS sanitization and changing custom CSS; internal canvas posts exposed via the default REST API
+- 5.20.1: custom CSS layering for sticky Theme Builder headers; excerpt styles dropped when excerpts were generated before render; gradient images and translucent backgrounds on older iPads; parallax gaps behind transparent headers and on TB footer backgrounds; heading presets keeping a custom hover line-height after reset; unnecessary full-cache purges on Add Page / draft save; several permission fixes (Theme Builder duplication, library exports, password-protected images in archives)
+
 ### Pattern
 If a user is on a Divi version older than the fix for their issue, the answer is "update Divi." For users who can't update (compatibility constraints, third-party module dependencies), provide a workaround appropriate to their version.
 
@@ -499,7 +601,13 @@ If a user is on a Divi version older than the fix for their issue, the answer is
 | Styles intermittently disappearing | Cache bugs in Dynamic CSS pipeline | Update to 5.8/5.9 (multiple cache fixes); clear Static CSS |
 | Custom class from Attributes panel missing on frontend | Preset class overrode local class (pre-5.12) | Update to 5.12; or set the class in only one place |
 | Migrated Free-Form CSS works in builder, not frontend | Migrated free-form CSS not emitted (pre-5.13) | Update to 5.13; bridge via Theme Options CSS meanwhile |
-| Preset custom ID missing on frontend | Preset ID attributes not emitted (pre-5.13) | Update to 5.13; or set the ID on the module directly |
+| Preset custom ID missing on frontend | Not emitted before 5.13; **intentionally omitted again from 5.18** (duplicate-ID fix) | Set the ID on the module directly, or target a preset class |
+| Former global module instance now shows the shared value | 5.15: detached settings inherit the component value (used to render empty) | Set an explicit local value on the instance |
+| Component vanished from pages | Its component was deleted (5.19.1+ no longer renders orphaned instances) | Replace or detach instances before deleting a component |
+| Different stacked preset wins after updating | 5.20 publishes stacked Option Group Presets in authored priority order | Reorder presets; remove `!important` added for the old order |
+| Theme Options CSS no longer affects builder UI | By design since 5.14 (no longer loads in the builder's top window) | Use Workspaces or an admin-only stylesheet |
+| Wrong colors flash on load, then correct | Global CSS variables loading late (pre-5.19.1) | Update to 5.19.1+; clear Static CSS |
+| Imported layout changed site custom CSS | Layout-import CSS sanitization bypass (pre-5.20) | Update to 5.20+ before importing third-party layouts |
 
 ## Compatibility Modes
 

@@ -414,6 +414,46 @@ Use `/divi5-toolkit:generate` with "loop builder card" as the prompt to get a co
 
 **Fix:** Update to 5.13+. Workaround: move the background from the layout's content area to the section inside the template.
 
+### A former global module looks different after updating to Divi 5.15+
+
+**Symptom:** After updating, an instance of a global module shows the shared design where an unsynced setting used to render nothing — or CSS you added inside it now appears on every page that uses it.
+
+**Cause:** Divi 5.15 converted global modules into **Components**. Detached settings now inherit the component's value until overridden (they used to render empty), and every setting — including custom CSS — is shared across instances by default.
+
+**Fix:** Set an explicit local value on the instance's editable setting. For per-instance CSS, make the setting editable (hover the label → link icon → **Make Editable on Instances**) or add a per-instance class in an editable Attributes field and target that class. Don't style one instance through its order class (`.et_pb_text_0`). `/divi5-toolkit:diagnose` knows this pattern.
+
+### Selector for an ID set in a preset stopped matching after updating to 5.18+
+
+**Symptom:** `#hero-cta`, defined in a module preset, worked on Divi 5.13–5.17 and matches nothing after updating.
+
+**Cause:** Divi 5.18 deliberately omits preset CSS IDs and `id` custom attributes on the frontend (one preset on two modules produced duplicate DOM IDs). Preset classes, interactions, and wrapper attributes are still emitted.
+
+**Fix:** Target a class from the preset instead, or set the ID on the module itself under Advanced > Attributes.
+
+### A different preset wins after updating to Divi 5.20
+
+**Symptom:** On an element with several stacked Option Group Presets, a different value — or a different preset's Free-Form CSS — now takes effect.
+
+**Cause:** Divi 5.20 publishes stacked Option Group Presets in their authored priority order (negative priorities included). Earlier versions could publish them out of order, so some sites compensated with `!important`.
+
+**Fix:** Reorder the stacked presets so the intended one has priority, then remove the `!important` or extra specificity you added for the old order. Clear Static CSS.
+
+### Theme Options CSS no longer changes the Visual Builder interface
+
+**Symptom:** After Divi 5.14, Theme Options Custom CSS still styles the page but no longer affects the builder's panels and toolbar.
+
+**Cause:** By design. Since 5.14, Theme Options Custom CSS loads only in the page canvas, not in the builder's top window.
+
+**Fix:** Nothing to fix for page styling. Customize the builder with Workspaces (5.8+) or an admin-only stylesheet from your child theme.
+
+### Some colors don't change when a Variable Mode switches
+
+**Symptom:** A section set to a dark Variable Mode (or switched by a 5.20.1 Toggle Mode interaction) changes some colors but not others.
+
+**Cause:** Only values bound to variables in the moded group follow the mode. Fixed hex values in builder fields or custom CSS stay put.
+
+**Fix:** Replace the fixed values with variables (right-click a field → Convert to Variable). Keep a CSS dark-mode layer (`examples/dark-mode.css`) only for `prefers-color-scheme` auto-switching or sites below 5.20, and don't drive the same element from both.
+
 ### Contact Form 7 Styler fields look unstyled
 
 **Symptom:** Contact Form 7 fields inside a Divi page ignore your custom CSS after upgrading to Divi 5.3+.
@@ -549,6 +589,14 @@ The agent checks Divi performance settings (Dynamic CSS, Critical CSS, Inline St
 4. Replace D4 modules with D5 equivalents
 5. Use a single Loop Builder per page, paginate large queries
 6. Configure WP Rocket properly (with Divi selectors safelisted)
+
+### Gutenberg blocks lost their styling after updating to Divi 5.20
+
+**Symptom:** Pages that mix WordPress blocks with Divi content look unstyled after 5.20, or a block-styles dequeue snippet you added no longer seems necessary.
+
+**Cause:** Divi 5.20 drops unnecessary WordPress block styles on pages that contain only Divi content. A blanket `wp_dequeue_style( 'wp-block-library' )` in a child theme (a common pre-5.20 speed tweak) now duplicates that and still strips styles from mixed pages.
+
+**Fix:** Remove the blanket dequeue snippet on 5.20+ and let Divi decide per page. If a Divi-only page genuinely needs block styles, check whether it contains a block outside the Divi layout.
 
 ### CSS file is enormous
 

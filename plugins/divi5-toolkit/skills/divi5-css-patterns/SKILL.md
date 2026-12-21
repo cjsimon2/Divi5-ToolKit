@@ -1,6 +1,6 @@
 ---
 name: Divi 5 CSS Patterns
-description: Use this skill when writing CSS for Divi 5 / Divi 5.13, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects (text-stroke, gradient/image text fills), the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters, the 5.13 Contact Form Show Labels and Slider swipe controls, applying the 5.5 Aspect Ratio / Framing settings, adding animations with reduced-motion, styling WooCommerce with Divi, the 5.3 pseudo-class editing modes (:checked, :focus, :active), Nested Option Presets, building accessible layouts, or developing a Divi child theme. Provides CSS patterns, class naming conventions, selector specificity guidance, Composable Settings alternatives, Canvas and Loop Builder patterns (including 5.10 front-end Loop Filters), and full example files for buttons, design tokens, animations, dark mode, WooCommerce, accessibility, forms, Loop Builder, and the 5.6–5.11 new modules.
+description: Use this skill when writing CSS for Divi 5 / Divi 5.20, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects (text-stroke, gradient/image text fills), the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters, the 5.13 Contact Form Show Labels and Slider swipe controls, the 5.15 Components + Slot module (global modules became Components), the 5.16 Collapsible Mobile Menu, the 5.17 Icon Manager, the 5.18 Variable Math and nested variables (calc/clamp/min/max in builder fields), the 5.19.1 Static positioning option, the 5.20 Variable Groups & Modes and 5.20.1 Toggle Mode interactions (native light/dark theming), applying the 5.5 Aspect Ratio / Framing settings, adding animations with reduced-motion, styling WooCommerce with Divi, the 5.3 pseudo-class editing modes (:checked, :focus, :active), Nested Option Presets, building accessible layouts, or developing a Divi child theme. Provides CSS patterns, class naming conventions, selector specificity guidance, Composable Settings alternatives, Canvas and Loop Builder patterns (including 5.10 front-end Loop Filters), and full example files for buttons, design tokens, animations, dark mode, WooCommerce, accessibility, forms, Loop Builder, and the 5.6–5.11 new modules.
 user-invocable: false
 ---
 
@@ -8,12 +8,13 @@ user-invocable: false
 
 ## Overview
 
-**Divi 5** (released February 26, 2026, current version 5.13.1 as of September 18, 2026 — weekly release cadence) is a complete architecture overhaul:
+**Divi 5** (released February 26, 2026, current version 5.20.1 as of December 5, 2026 — weekly-to-biweekly release cadence) is a complete architecture overhaul:
 - **React 18-based Visual Builder** — no Shadow DOM, standard DOM with `et_pb_*` classes
 - **Flexbox-first layout** — sections, rows, columns use Flexbox by default
 - **Native CSS Grid support** — convertible from Flexbox in builder; 5.6 added full CSS track values (`grid-auto-columns`, `grid-auto-rows`); 5.9 added a visual **CSS Grid Editor**
-- **Design Variable Manager** — 7 variable types (Colors, Fonts, Numbers, Images, Text, Links, and Gradients from 5.7)
+- **Design Variable Manager** — 7 variable types (Colors, Fonts, Numbers, Images, Text, Links, and Gradients from 5.7); 5.18 added nested variables + variable math (`calc()`/`clamp()`/`min()`/`max()` in builder fields); 5.20 added **Variable Groups & Modes** (alternate value sets such as light/dark, assigned per element)
 - **Preset System** — Option Group, Element, Stacked, and Nested presets. 5.3 added **Nested Option Presets** (presets within presets, e.g., CTA > Button > Border)
+- **Components (5.15)** — global modules became Components: shared by default, per-setting "Make Editable on Instances" overrides, nestable, plus a **Slot** module for instance-specific content
 - **Block-based storage** — JSON format, no shortcodes
 - **7 responsive breakpoints** — 3 active by default, 4 optional
 - **Dynamic CSS** — 94% smaller stylesheets, per-page CSS generation. Per-module components combine into a unique per-page stylesheet.
@@ -24,9 +25,9 @@ user-invocable: false
 - **Interaction Builder** — cross-canvas interactions with Click, Mouse, Viewport, Load triggers
 - **Loop Builder** — native repeating content loops with CSS Grid for dynamic layouts
 - **Page Manager** — create/edit/duplicate/delete pages without leaving the builder
-- **Divi AI Agents (5.12)** — natural-language agents inside the builder that build layouts, edit modules, update design settings, create pages, manage menus, and edit Theme Builder templates (5.13 added in-chat approval tokens for page updates / menus / font installs; 5.13.1 refreshed the models). They complement this toolkit: agents act inside the Visual Builder, this plugin works on your CSS files, child theme, and CI from the terminal.
+- **Divi AI Agents (5.12)** — natural-language agents inside the builder that build layouts, edit modules, update design settings, create pages, manage menus, and edit Theme Builder templates (5.13 added in-chat approval tokens for page updates / menus / font installs; 5.13.1 refreshed the models; 5.15 added component tools; 245 agent tools as of 5.19.1). The 5.20 changelog also references a **Divi MCP** (authenticated Media Library image uploads, approval/sync fixes) that exposes the agent's tools to external clients such as Claude Code; third-party reports say the full official server is still in testing. They complement this toolkit: agents act inside the Visual Builder, this plugin works on your CSS files, child theme, and CI from the terminal.
 
-## Divi 5.3 – 5.13 Additions (Use Builder First)
+## Divi 5.3 – 5.20 Additions (Use Builder First)
 
 The skill auto-activates for any Divi CSS task, but many things that previously required custom CSS now have native equivalents. Reach for these first:
 
@@ -102,7 +103,58 @@ The skill auto-activates for any Divi CSS task, but many things that previously 
 - **Conditional Display** — hidden modules no longer load their runtime JS or extracted webfonts (a free performance win; see the performance skill).
 - **Fixed**: Theme Builder header/footer content-area backgrounds bleeding into page content; preset custom IDs missing on the frontend; Group Carousel alignment for custom-width groups; Testimonial grid column count.
 - **5.13.1 (September 18)** — Divi AI image/text/code models refreshed; AI image generation produces one image at a time.
-- **Coming next (announced):** Components + Slots — Global Elements reimagined with per-instance detachable settings and free-form slots. Expect new wrapper classes; verify in DevTools when it ships.
+
+### 5.14 (September 28, 2026) — Production-ready + CSS precedence fixes
+- Elegant Themes declared the beta phases over (97 fixes).
+- **Show Labels** extended to **Email Optin** and **Comments** — style labels in the builder instead of un-hiding them with CSS. **Post Slider** gained the swipe-controls bar (progress, slide count, swipe indicator).
+- **Column Module Elements custom CSS now wins over the responsive block-row gutter and stacked-width rules on phone** (including block rows left at default flex). Re-test phone layouts where you added `!important` to win that fight.
+- **Theme Options Custom CSS no longer loads in the Visual Builder's top window** — it styles the page canvas, not the builder UI. CSS that tweaked the builder chrome via Theme Options stops working (by design).
+- Sticky-state Custom CSS now applies on custom post type pages.
+- **Fixed**: Blog image height applied to the wrapper; Blurb grid column styles applied twice; Image module SVG logos with height/max-height; Contact Form Small Caps styling input text instead of labels; Google variable fonts rendering a fake italic; section dividers not inheriting an adjacent section's Global Color; Element Preset background image disappearing alongside a gradient; Map modules failing with Critical CSS enabled when body and Theme Builder Maps shared a parser ID.
+
+### 5.15 (October 9, 2026) — Components + Slots
+- **Global modules are now Components** — converted automatically, nothing to do. Every setting is shared by default; per setting, hover its label → link icon → **Make Editable on Instances** (selective sync). Detached values now **inherit the component's value** until overridden — before 5.15, unsyncing left the setting empty, so old global modules with unsynced design settings can render differently after updating.
+- **Slot module** — Group-like container available only inside a Component; each instance fills it with its own modules. **Empty Slots output nothing on the frontend.** Has its own Attributes (ID, classes), semantic HTML tag, and CSS tab. Cannot sit inside another Slot or a Group Carousel.
+- Components nest; local presets can be applied over a component's presets; the **Components Manager** edits/duplicates/deletes in the builder; components travel with layout exports. Editing requires the **Edit Global Items** role permission.
+- **CSS implications (verify in DevTools — ET documents no Component- or Slot-specific wrapper class):** custom CSS inside a Component is a shared setting, so it applies to every instance unless made editable per instance. Don't key per-instance styling on order classes (`.et_pb_text_0`) — put a class in a per-instance editable Attributes field, or on the Slot.
+- **Fixed**: Module Elements custom CSS output for Post Filter / Post Filter Item; Background Patterns and Masks from Element / Background Option Group presets; preset-inherited background blend modes; custom z-index ignored while sticky; frontend styles breaking on an invalid character in a spacing value; Gallery Slider Image Design styles; Post Carousel title composable settings landing on the module wrapper.
+- **5.15.1 (October 10)**: Blurb justify-content with min-height/height; Pricing Tables Vertical Gap 0 not applied; Tooltip now stays with its target on scroll; Contact Form mail-header injection fixed.
+
+### 5.16 (October 16, 2026) — Multi-select + collapsible mobile menus
+- **Menu → Collapsible Mobile Menu** for nested submenus. Use this instead of custom accordion-submenu CSS/JS in the mobile menu.
+- Multi-select (Cmd/Ctrl+click), bulk editing, and Cmd/Ctrl+G (convert selection to a Module Group) are editor-only — no frontend change except the Group wrapper that grouping adds.
+- Inherited values show gray and explicit values blue on button/checkbox options — a quick way to see what a preset supplies.
+
+### 5.17 (October 22, 2026) — Icon Manager
+- **Icon Manager** — import custom SVGs or WOFF2/WOFF/TTF/OTF icon fonts into collections, use them in every icon picker, export/import collections. Use this instead of enqueueing an icon font and overriding `.et-pb-icon` glyphs with CSS. Custom-icon frontend markup isn't documented — inspect before styling.
+- Native Divi icons now ship as **WOFF2**.
+- **Fixed**: Gallery grid images too small on tablet/phone with gutter width 1; SVG module Sticky-state graphic; Theme Builder animated absolutely-positioned sections disappearing on tablet/phone; Vimeo empty space from fluid-wrapper padding.
+
+### 5.18 (October 27, 2026) — Variable Math, nesting, combinations
+- Type `{{` in supported text, URL, and CSS number fields to insert a variable chip. Number fields accept **variable math**: `Base Space / 2`, `Base Space + 0.5rem`, `Base Space * -1` (negative margin). `*` and `/` factors are unitless; `+` and `-` operands need units.
+- Number variables nest inside other variables and inside **`calc()`, `clamp()`, `min()`, `max()`** — e.g. a heading size of `clamp([Heading Min], 7vw, [Heading Max])` entered directly in the field. This replaces most hand-written fluid type/spacing CSS (see Design Variable System below).
+- Text variables combine with dynamic content and static text; variable exports include all dependencies; circular references are blocked.
+- **Presets still emit interactions, main-wrapper attributes, and classes on the frontend wrapper, but preset CSS IDs and `id` custom attributes are now omitted** to prevent duplicate DOM IDs. This reverses 5.13's preset-ID emission — never target a preset-defined `#id`; set the ID on the module or use a class.
+- **Fixed**: parallax background blend mode; sticky-state Custom CSS for Menu / Fullwidth Menu inside sticky parents; missing Gradient Position for Conical gradients; Contact Form grid columns applied twice; Filterable Portfolio custom CSS for filters/images; Menu font size ignoring the Customizer body size.
+- **5.18.1 (October 28)**: Theme Additional CSS could load a second stylesheet that skipped Theme Builder layout styles; local heading underline styles failed to override presets; nested Icon modules inherited the parent's icon font.
+- **5.18.2 (November 2)**: SVG module hover fill/stroke applied to the whole SVG; Responsive Video lost its aspect ratio on orientation change; gradient directions using Number variables; default row presets overriding local width.
+
+### 5.19 (November 6, 2026) — Divi Notes
+- **Divi Notes** — builder-only collaboration notes (assign, categorize, resolve, hand to the AI Agent). Never rendered on the frontend.
+- Module links are focusable and open with Enter. Unnecessary MultiView and Waypoints script loading removed.
+- **Fixed**: Accordion/Toggle body text color overrides; CTA ignoring a Button group preset icon; Image Force Fullwidth ignoring tablet/phone overrides; button backgrounds with gradient text effects; module-level flash of incorrect frontend styles; orphaned Slot modules after detaching Components.
+- **5.19.1 (November 18)**: **Static** positioning option alongside Default — no more `position: static !important` overrides. Deleted components no longer render their local instances on the frontend. Fixed: flash of incorrect styles from global CSS variables loading late; cleared transform values generating invalid CSS that blocked other transforms; entrance animations conflicting with native CSS sticky; Element presets overriding Option Group presets; duplicate section CSS from overlapping default presets. Menu Text links accept video/pattern/mask backgrounds.
+
+### 5.20 (December 3, 2026) — Variable Groups & Modes
+- **Variable Groups** organize variables (e.g. "Cinema palette"); **Variable Modes** add alternate value columns (e.g. Light Mode / "after dark") for Colors, Numbers, Fonts, Gradients, Images, Links, and Text — each type has its own mode list.
+- Assign a mode per element under **Variable Modes** (settings panel, top right, next to presets): **Inherit Parent**, **Global Default** (the starred column), a named mode, or **Component Default** on component instances. Children inherit, so a light card inside a dark section needs no CSS. Only variable-bound values switch — hard-coded hex values don't follow modes.
+- **5.20.1 (December 5)** added **Toggle Mode / Add Mode / Remove Mode** interaction actions — a native theme switcher. This replaces most class-toggle dark-mode CSS + JS (see `examples/dark-mode.css`). ET documents manual assignment only: `prefers-color-scheme` auto-switching still needs CSS, and the frontend mechanism (scoped custom properties vs classes) is undocumented — inspect before writing CSS against it.
+- **Stacked Option Group Presets (including their Free-Form CSS) now publish in authored priority order, negative priorities included.** If you compensated for a wrong cascade order with `!important` or extra specificity, re-test.
+- Legacy CSS classes missing from Attributes settings restored; custom HTML attribute merging fixed; stray render attributes removed from Button presets; preset CSS targeting for Link wrappers fixed; stale/missing generated CSS cache files recovered.
+- Heading module accepts Heading Text presets; Dropdown module gained separate menu animation options; Blurb icon links get accessible names; Group Carousel arrows respond to Enter/Space; WooCommerce loops gained featured/sale filters.
+- Performance: global variables + Customizer typography cached on the frontend, WordPress block styles dropped on Divi-only pages, images removed at a breakpoint no longer downloaded there (see the performance skill).
+- **Security**: layout imports could bypass uploaded-CSS sanitization and change custom CSS — update before importing third-party layouts.
+- **5.20.1** also fixed custom CSS layering for sticky Theme Builder headers, missing excerpt styles when excerpts were generated before render, gradient images / translucent backgrounds on older iPads, and parallax gaps behind transparent headers.
 
 ## CSS Integration Methods
 
@@ -316,8 +368,9 @@ Use a unique prefix to avoid conflicts with Divi's classes:
 | Gravity Forms (5.11) | Native Gravity Forms rendering + styling |
 | Imagely Gallery (5.11) | NextGEN galleries with Dynamic Assets loading |
 | Payment Button (5.11) | PayPal/Stripe payment buttons |
+| Slot (5.15) | Instance-specific content area inside a Component (only available inside Components; empty Slots render nothing) |
 
-No new modules shipped in 5.12 or 5.13; those releases changed how existing modules emit CSS (presets, Free-Form CSS, LayoutStyle units) — see the 5.12 / 5.13 sections above.
+5.12–5.14 and 5.16–5.20 added no modules; they changed how existing modules emit CSS (presets, Free-Form CSS, LayoutStyle units, preset priority) — see the per-version sections above.
 
 ## Divi 5 Design Variable System
 
@@ -333,7 +386,18 @@ Divi 5 has 7 types of Design Variables (managed via the Visual Builder UI):
 | **Links** | URL values | Social media links |
 | **Gradients** (5.7) | Reusable gradient definitions | Hero background gradient, gradient text fill |
 
-Design Variables complement CSS custom properties — they don't replace them. Use Design Variables for no-code workflows and CSS variables for developer control.
+Design Variables complement CSS custom properties — they don't replace them. Use Design Variables for no-code workflows and CSS variables for developer control. Don't reference Divi's emitted variable names from custom CSS — they are internal IDs that Elegant Themes says can change. Define your own tokens instead (`examples/design-tokens.css`).
+
+### Variable Math + Nesting (5.18)
+- Type `{{` in a number, text, URL, or CSS number field to insert a variable chip; type operators around it: `Base Space * 2`, `Base Space + Gutter`, `Base Space * -1`.
+- Wrap chips in CSS functions directly in the field: `clamp([Heading Min], 7vw, [Heading Max])`, `min([Panel Max], 90vw)`, `max([Panel Min], 50vw)`.
+- Builder-first rule: a fluid heading or spacing scale that used to need a custom `clamp()` rule per element is now a Number variable plus a field expression. Write CSS only when the value depends on something the builder can't express (container queries, `:has()`, cross-element relationships).
+
+### Variable Groups & Modes (5.20)
+- A **mode** is an alternate value column for a variable group (Light / Dark, Brand A / Brand B, Compact / Comfortable for Numbers).
+- Assign per element (Inherit Parent / Global Default / named mode / Component Default); modes cascade to children.
+- 5.20.1 interaction actions **Toggle Mode**, **Add Mode**, **Remove Mode** switch modes on target modules at runtime — the builder-native dark-mode toggle.
+- Still CSS: `prefers-color-scheme` auto-detection and anything bound to hard-coded (non-variable) values. Whether a toggled mode persists across visits is undocumented — test it (5.20 made interaction cookie expiration configurable in days, default 365).
 
 ### Preset Hierarchy
 
@@ -341,6 +405,8 @@ Design Variables complement CSS custom properties — they don't replace them. U
 2. **Element Presets** — Complete design packages for entire module types (e.g., "Hero Section")
 3. **Stacked Presets** — Multiple presets layered on one element, merged intelligently
 4. **Nested Presets** — Option Group Presets inside Element Presets, individually swappable
+
+Stacked Option Group Presets publish in their authored priority order (fixed in 5.20, including negative priorities), and their Free-Form CSS follows the same order. Element presets no longer override Option Group presets (fixed 5.19.1).
 
 **Recommended workflow:** Define Design Variables → Build Option Group Presets → Nest into Element Presets → Use Inspector to audit consistency.
 
@@ -629,6 +695,8 @@ selector {
 6. **Use the CSS Grid Editor (5.9+)** for explicit grid layouts; reserve custom grid CSS for `auto-fit`/`minmax()` intrinsic grids
 7. **Use builder typography controls (5.9+)** for variable fonts, drop caps, text columns, and hyphenation
    - and **Design > Filters (5.12+)** for backdrop blur / invert / sepia instead of `backdrop-filter` / `filter` custom CSS
+   - and **Variable Math (5.18+)** — `clamp()` / `calc()` with Number variables directly in builder fields — instead of per-element fluid CSS
+   - and **Variable Modes + Toggle Mode interactions (5.20+)** for light/dark theming instead of class-toggle CSS + JS
 8. **Use Free-Form CSS** with `selector` keyword for per-element styling
 9. **Use `body` prefix and `!important`** when overriding Divi buttons and module styles
 10. **Prefix all custom classes** to avoid conflicts (e.g., `my-btn`)
@@ -638,7 +706,7 @@ selector {
 14. **Use Canvases** for off-canvas menus, popups, and staging areas
 15. **Test all active breakpoints** before production
 16. **Use `clamp()` for fluid responsive values** to minimize breakpoint overrides
-17. **Avoid numbered classes** (`.et_pb_text_0`) — use custom classes
+17. **Avoid numbered classes** (`.et_pb_text_0`) — use custom classes (doubly so inside Components, 5.15+, where one instance's order class is not a stable handle)
 18. **Clear Static CSS cache** after any style changes
 19. **Include `prefers-reduced-motion`** with all animations
 20. **Add `:focus-visible` styles** — Divi removes default focus indicators
