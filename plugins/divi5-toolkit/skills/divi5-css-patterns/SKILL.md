@@ -1,6 +1,6 @@
 ---
 name: Divi 5 CSS Patterns
-description: Use this skill when writing CSS for Divi 5 / Divi 5.20, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects (text-stroke, gradient/image text fills), the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters, the 5.13 Contact Form Show Labels and Slider swipe controls, the 5.15 Components + Slot module (global modules became Components), the 5.16 Collapsible Mobile Menu, the 5.17 Icon Manager, the 5.18 Variable Math and nested variables (calc/clamp/min/max in builder fields), the 5.19.1 Static positioning option, the 5.20 Variable Groups & Modes and 5.20.1 Toggle Mode interactions (native light/dark theming), applying the 5.5 Aspect Ratio / Framing settings, adding animations with reduced-motion, styling WooCommerce with Divi, the 5.3 pseudo-class editing modes (:checked, :focus, :active), Nested Option Presets, building accessible layouts, or developing a Divi child theme. Provides CSS patterns, class naming conventions, selector specificity guidance, Composable Settings alternatives, Canvas and Loop Builder patterns (including 5.10 front-end Loop Filters), and full example files for buttons, design tokens, animations, dark mode, WooCommerce, accessibility, forms, Loop Builder, and the 5.6–5.11 new modules.
+description: Use this skill when writing CSS for Divi 5 / Divi 5.21, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects (text-stroke, gradient/image text fills), the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters, the 5.13 Contact Form Show Labels and Slider swipe controls, the 5.15 Components + Slot module (global modules became Components), the 5.16 Collapsible Mobile Menu, the 5.17 Icon Manager, the 5.18 Variable Math and nested variables (calc/clamp/min/max in builder fields), the 5.19.1 Static positioning option, the 5.20 Variable Groups & Modes and 5.20.1 Toggle Mode interactions (native light/dark theming), applying the 5.5 Aspect Ratio / Framing settings, adding animations with reduced-motion, styling WooCommerce with Divi, the 5.3 pseudo-class editing modes (:checked, :focus, :active), Nested Option Presets, building accessible layouts, or developing a Divi child theme. Provides CSS patterns, class naming conventions, selector specificity guidance, Composable Settings alternatives, Canvas and Loop Builder patterns (including 5.10 front-end Loop Filters), and full example files for buttons, design tokens, animations, dark mode, WooCommerce, accessibility, forms, Loop Builder, and the 5.6–5.11 new modules.
 user-invocable: false
 ---
 
@@ -8,7 +8,7 @@ user-invocable: false
 
 ## Overview
 
-**Divi 5** (released February 26, 2026, current version 5.20.1 as of December 5, 2026 — weekly-to-biweekly release cadence) is a complete architecture overhaul:
+**Divi 5** (released February 26, 2026, current version 5.21.0 as of December 22, 2026 — weekly-to-biweekly release cadence) is a complete architecture overhaul:
 - **React 18-based Visual Builder** — no Shadow DOM, standard DOM with `et_pb_*` classes
 - **Flexbox-first layout** — sections, rows, columns use Flexbox by default
 - **Native CSS Grid support** — convertible from Flexbox in builder; 5.6 added full CSS track values (`grid-auto-columns`, `grid-auto-rows`); 5.9 added a visual **CSS Grid Editor**
@@ -25,9 +25,9 @@ user-invocable: false
 - **Interaction Builder** — cross-canvas interactions with Click, Mouse, Viewport, Load triggers
 - **Loop Builder** — native repeating content loops with CSS Grid for dynamic layouts
 - **Page Manager** — create/edit/duplicate/delete pages without leaving the builder
-- **Divi AI Agents (5.12)** — natural-language agents inside the builder that build layouts, edit modules, update design settings, create pages, manage menus, and edit Theme Builder templates (5.13 added in-chat approval tokens for page updates / menus / font installs; 5.13.1 refreshed the models; 5.15 added component tools; 245 agent tools as of 5.19.1). The 5.20 changelog also references a **Divi MCP** (authenticated Media Library image uploads, approval/sync fixes) that exposes the agent's tools to external clients such as Claude Code; third-party reports say the full official server is still in testing. Third-party Divi 5 MCP servers already exist: DiviFlash MCP, MCP for Divi 5 (Divi Cake), DiviOps, Novamira, Wiplink, and Respira. The README lists them. They complement this toolkit: agents act inside the Visual Builder, this plugin works on your CSS files, child theme, and CI from the terminal.
+- **Divi AI Agents (5.12)** — natural-language agents inside the builder that build layouts, edit modules, update design settings, create pages, manage menus, and edit Theme Builder templates (5.13 added in-chat approval tokens for page updates / menus / font installs; 5.13.1 refreshed the models; 5.15 added component tools; 245 agent tools as of 5.19.1). The official **Divi MCP** has shipped (announced December 23, 2026; per the announcement, not field-verified): free, 170+ tools and 35+ skills for external clients such as Claude Code. It needs WordPress 6.9+, an administrator account, HTTPS (local sites exempt) and application passwords; enable it at Divi > Divi MCP. Changes such as replacing a layout or site settings need approval. It can read and replace page custom CSS, update module custom CSS and clear generated CSS files; it can read Additional CSS but lists no tool that changes it. Third-party Divi 5 MCP servers also exist: DiviFlash MCP, MCP for Divi 5 (Divi Cake), DiviOps, Novamira, Wiplink, and Respira. The README lists them. They complement this toolkit: agents act inside the Visual Builder, this plugin works on your CSS files, child theme, and CI from the terminal.
 
-## Divi 5.3 – 5.20 Additions (Use Builder First)
+## Divi 5.3 – 5.21 Additions (Use Builder First)
 
 The skill auto-activates for any Divi CSS task, but many things that previously required custom CSS now have native equivalents. Reach for these first:
 
@@ -169,6 +169,15 @@ The skill auto-activates for any Divi CSS task, but many things that previously 
 - Performance: global variables + Customizer typography cached on the frontend, WordPress block styles dropped on Divi-only pages, images removed at a breakpoint no longer downloaded there (see the performance skill).
 - **Security**: layout imports could bypass uploaded-CSS sanitization and change custom CSS — update before importing third-party layouts.
 - **5.20.1** also fixed custom CSS layering for sticky Theme Builder headers, missing excerpt styles when excerpts were generated before render, gradient images / translucent backgrounds on older iPads, and parallax gaps behind transparent headers.
+
+### 5.21 (December 22, 2026) — Sizing units + design options
+- **Container query units** in width settings and Global Number Variables; **`svh` / `lvh` / `dvh`** in sizing controls.
+- **Accordions** can start with all items closed, and visitors can close the open item.
+- **Contact Form** success and error messages have their own design options; **Gallery** Slider layout has arrow and dot color controls; the **Hero** module has separate Logo Image design controls.
+- **Field-verified on a live 5.21.0 site, 2026-12-23:**
+  - Button modules with icons switched off gained an `!important` `:hover` rule that sets side padding to `1em`, at specificity (1,0,0). Custom side padding on such a Button needs `#page-container` in its selector and `!important`; a separate `:hover` selector is not needed (see the compatibility skill).
+  - Text modules with a set font size and default line height now print `line-height:var(--et_global_body_font_height,1.7em)` on `.et_pb_text_inner`.
+  - The global heading and body `font-family` rules now end in `,Helvetica,Arial,Lucida,sans-serif`.
 
 ## CSS Integration Methods
 
@@ -384,7 +393,7 @@ Use a unique prefix to avoid conflicts with Divi's classes:
 | Payment Button (5.11) | PayPal/Stripe payment buttons |
 | Slot (5.15) | Instance-specific content area inside a Component (only available inside Components; empty Slots render nothing) |
 
-5.12–5.14 and 5.16–5.20 added no modules; they changed how existing modules emit CSS (presets, Free-Form CSS, LayoutStyle units, preset priority) — see the per-version sections above.
+5.12–5.14 and 5.16–5.21 added no modules; they changed how existing modules emit CSS (presets, Free-Form CSS, LayoutStyle units, preset priority) — see the per-version sections above.
 
 ## Divi 5 Design Variable System
 

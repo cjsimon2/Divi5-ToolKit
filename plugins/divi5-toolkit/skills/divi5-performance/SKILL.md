@@ -6,7 +6,7 @@ user-invocable: false
 
 # Divi 5 Performance Optimization
 
-**Divi 5 Version:** 5.20.1 (December 2026)
+**Divi 5 Version:** 5.21.0 (December 2026)
 **Core Web Vitals targets:** LCP < 2.5s, INP < 200ms, CLS < 0.1
 
 ## Overview
@@ -56,6 +56,23 @@ Check `divi_version` before recommending a manual optimization — several commo
 - **Variable Modes (5.20):** once any mode exists, Divi inlines a `divi-variable-modes` style block (about 2 KB on a 20-color site) on every page and relies on CSS `@scope`. Variable Math compiles to native `calc()`/`clamp()` with `var(--gvid-…)`, so there's no per-value CSS regeneration cost (both field-verified on 5.20.1).
 - **Cache purging (5.20.1):** opening Add Page or saving a draft no longer triggers a full-cache purge; Theme Builder layouts do fewer role checks for logged-out visitors.
 - **Maps (5.14, 5.20):** Map modules no longer fail with Critical CSS enabled when a body Map and a Theme Builder Map share a parser ID; the `loading=async` Google Maps API console warning is fixed; pins moved to Advanced Markers.
+
+### 5.21 cache changes
+
+- **Shared CSS:** eligible ordinary posts that match a default or Theme Builder template now share cached assets, preserving global-variable styles, critical delivery and page-specific template backgrounds. Shared CSS revisions no longer accumulate after repeated template style changes.
+- **Self-hosted video:** `<source>` URLs now end in `#t=0.001` (fixes blank MP4 previews on iOS with no overlay; field-verified on a live 5.21.0 site, 2026-12-23).
+
+### Where the custom CSS store is delivered
+
+Theme Options Custom CSS / Additional CSS, verified on 5.20.1 and again on a live 5.21.0 site, 2026-12-23:
+
+| Page type | Where the store is |
+|-----------|--------------------|
+| Page or post | Inline, in `<style id="et-critical-inline-css">` |
+| Category archive | `et-cache/taxonomy/category/<id>/et-divi-customizer-tb-….min.css` |
+| Search results | **Nowhere.** `et-cache/global/et-divi-customizer-tb-….min.css` is the same customizer CSS without the store |
+
+For the search-page workaround, see the compatibility skill.
 
 ## Core Web Vitals: What Hurts You in Divi 5
 

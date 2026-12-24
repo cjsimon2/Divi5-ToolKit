@@ -1,12 +1,12 @@
 ---
 name: Divi 5 Compatibility
-description: Use this skill when validating CSS for Divi 5 / Divi 5.20 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing settings to prevent CLS, using the 5.3 pseudo-class editing modes (:checked / :focus / :active) instead of custom CSS, the 5.4 Sizing Variable Generator and Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters and AI Agents, the 5.13 LayoutStyle unit coverage, preset-class and migrated Free-Form CSS fixes, the 5.15 Components + Slot module (global modules converted to Components, detached settings now inherit), the 5.18 preset-ID omission and Variable Math, the 5.20 stacked-preset priority fix and Variable Groups & Modes, the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Payment Button, Imagely Gallery), Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, recovering missing or deleted Divi 5 page content (WordPress Revisions vs the builder History panel), or fixing "styles not working" / "button override not working" / "static CSS cache" issues. Provides compatibility rules, validation patterns, specificity fixes, composable settings alternatives, version-specific bug fix history, and a full error-message reference.
+description: Use this skill when validating CSS for Divi 5 / Divi 5.21 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing settings to prevent CLS, using the 5.3 pseudo-class editing modes (:checked / :focus / :active) instead of custom CSS, the 5.4 Sizing Variable Generator and Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 backdrop-blur / invert / sepia Filters and AI Agents, the 5.13 LayoutStyle unit coverage, preset-class and migrated Free-Form CSS fixes, the 5.15 Components + Slot module (global modules converted to Components, detached settings now inherit), the 5.18 preset-ID omission and Variable Math, the 5.20 stacked-preset priority fix and Variable Groups & Modes, the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Payment Button, Imagely Gallery), Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, recovering missing or deleted Divi 5 page content (WordPress Revisions vs the builder History panel), or fixing "styles not working" / "button override not working" / "static CSS cache" issues. Provides compatibility rules, validation patterns, specificity fixes, composable settings alternatives, version-specific bug fix history, and a full error-message reference.
 user-invocable: false
 ---
 
 # Divi 5 Compatibility Reference
 
-**Divi 5 Version:** 5.20.1 (December 5, 2026 — Divi 5.0 released February 26, 2026; weekly-to-biweekly release cadence)
+**Divi 5 Version:** 5.21.0 (December 22, 2026 — Divi 5.0 released February 26, 2026; weekly-to-biweekly release cadence)
 **Architecture:** React 18, no Shadow DOM, standard DOM with `et_pb_*` classes
 **Key recent additions:**
 - 5.2 — Composable Settings (toggle any design option on any sub-element)
@@ -28,7 +28,8 @@ user-invocable: false
 - 5.18 — Variable Math, nested variables, variables inside `calc()`/`clamp()`/`min()`/`max()`; presets stop emitting CSS IDs / `id` attributes (duplicate-ID fix). 5.18.1/5.18.2 point fixes
 - 5.19 — Divi Notes (builder-only); MultiView/Waypoints scripts no longer loaded needlessly. 5.19.1 added **Static** positioning and stopped rendering instances of deleted components
 - 5.20 — **Variable Groups & Modes**; stacked Option Group Presets publish in authored priority order; global variables cached; WP block styles dropped on Divi-only pages; layout-import CSS sanitization fix. 5.20.1 (December 5) added **Toggle / Add / Remove Mode** interaction actions
-- **In testing:** an official Divi MCP server (5.20 changelog references Divi MCP image uploads; full release not yet announced)
+- 5.21 — Container query units in width settings and Global Number Variables; `svh` / `lvh` / `dvh` in sizing controls; Accordions can start closed; shared CSS cache across eligible posts; custom CSS on disabled breakpoints no longer applies
+- **Official Divi MCP server:** shipped, free, announced December 23, 2026 (per the announcement, not field-verified). Needs WordPress 6.9+, an administrator account, HTTPS (local sites exempt) and application passwords; enabled at Divi > Divi MCP
 
 ## CSS Feature Support
 
@@ -52,7 +53,8 @@ All valid CSS units work in advanced input mode and in custom CSS fields:
 |------|--------|-------|
 | `ch` | Works in custom CSS | Not in dropdown; works in freeform/advanced/child theme |
 | `ex` | Works in custom CSS | Not in dropdown; works in freeform/advanced/child theme |
-| `dvh`, `svh`, `lvh` | Works in custom CSS | Dynamic/small/large viewport units |
+| `dvh`, `svh`, `lvh` | Supported in sizing controls (5.21+) | Dynamic/small/large viewport-height units; custom CSS on any version |
+| `cqw` and other container query units | Supported in width settings and Global Number Variables (5.21+) | Custom CSS on any version |
 | `vmin`, `vmax` | Works in custom CSS | Viewport min/max |
 
 **Key insight:** Since Divi 5 renders standard HTML without Shadow DOM, any CSS feature the browser supports will work in custom CSS, Code Modules, Free-Form CSS, or child theme stylesheets. The unit picker dropdown is limited, but custom CSS is not.
@@ -168,6 +170,8 @@ Divi 5 ships with 7 breakpoints, but **only 3 are active by default**:
 
 All breakpoint widths are customizable. Custom breakpoints configured via Sitewide Responsive Breakpoints modal in the Visual Builder.
 
+Do not assume 980/767 when writing media queries against Divi's flex columns; read the page's own CSS. Field-verified on a live 5.21.0 site, 2026-12-23: a four-column row (`et_flex_column_6_24 et_flex_column_12_24_tablet et_flex_column_24_24_phone`) switches at 862px, and the page CSS uses `@media only screen and (max-width:861px)` and `(max-width:479px)`.
+
 ### Standard Media Queries
 ```css
 /* Phone (default active) */
@@ -256,6 +260,28 @@ body .et_pb_button:hover {
   background-color: #222222 !important;
 }
 ```
+
+### Issue: A Button changes width on hover after custom padding (5.21+, field-verified on a live 5.21.0 site, 2026-12-23)
+**Symptom:** A Button module with icons switched off has a custom side padding, and it resizes under the pointer.
+**Cause:** 5.21 prints `#page-container :where(body #page-container .et_pb_section .et_pb_button_N:hover){padding-right:1em!important;padding-left:1em!important}`. `:where()` adds nothing, so its specificity is (1,0,0), and it is `!important`; `body .et_pb_button:hover` loses to it.
+**Fix:** Put `#page-container` in the selector and `!important` on the padding. A separate `:hover` selector is not needed: the rule below is (1,2,0) and still matches while the button is hovered, so it beats Divi's (1,0,0) there too (field-verified 2026-12-24: the same width at rest and on hover without any `:hover` selector):
+```css
+#page-container .my-btn.et_pb_button {
+  padding-left: 2em !important;
+  padding-right: 2em !important;
+}
+```
+If you do write `:hover` selectors and restyle the same button in more than one media-query block, repeat them in every block: a `:hover` selector in one block outranks a plain selector in another, and the button then changes size under the pointer for a reason that has nothing to do with Divi.
+
+### Issue: A search results page has none of the custom CSS (field-verified on 5.20.1 and a live 5.21.0 site, 2026-12-23)
+**Symptom:** Theme Options Custom CSS / Additional CSS works on pages, posts and category archives but not on search results.
+**Cause:** The search results page loads `et-cache/global/et-divi-customizer-tb-….min.css`, which is the customizer CSS **without** the custom CSS store (about 20 KB against 44 KB on the measured site). Divi builds that file this way; it is not a stale cache, and 5.21.0 did not change it.
+**Fix:** From a small site plugin, print `wp_get_custom_css_post()->post_content` in a `<style>` at the end of the head on `is_search()`. Before debugging selectors, look for one of your custom properties or classes in what the page actually loads.
+
+### Issue: CSS on a disabled breakpoint stopped applying (5.21+)
+**Symptom:** After updating to 5.21, custom CSS that had been taking effect disappears from the builder and the front end.
+**Cause:** The CSS is assigned to a disabled breakpoint. Before 5.21 it applied anyway; 5.21 fixed that.
+**Fix:** Enable the breakpoint, or move the CSS to an active one.
 
 ### Issue: The class I set on a module is missing on the frontend (pre-5.12)
 **Symptom:** You add `my-card` under Advanced > Attributes > class, but the frontend wrapper only carries the class from the module's Element/Attributes **preset**, so `.et_pb_blurb.my-card` matches nothing.
@@ -591,6 +617,20 @@ If a user reports one of these symptoms, check whether their Divi version predat
 - Accessibility: Blurb icon links get readable names; Group Carousel arrows respond to Enter/Space
 - Security: layout imports bypassing uploaded-CSS sanitization and changing custom CSS; internal canvas posts exposed via the default REST API
 - 5.20.1: custom CSS layering for sticky Theme Builder headers; excerpt styles dropped when excerpts were generated before render; gradient images and translucent backgrounds on older iPads; parallax gaps behind transparent headers and on TB footer backgrounds; heading presets keeping a custom hover line-height after reset; unnecessary full-cache purges on Add Page / draft save; several permission fixes (Theme Builder duplication, library exports, password-protected images in archives)
+
+### Fixed in 5.21 (December 22, 2026)
+- Custom CSS assigned to disabled breakpoints applying in the Visual Builder and on the front end
+- Overlapping text when font size is increased while line height is left at the default (field-verified on a live 5.21.0 site, 2026-12-23: such Text modules now print `line-height:var(--et_global_body_font_height,1.7em)` on `.et_pb_text_N>.et_pb_text_inner`; measured pages came out 1–2px shorter at phone width)
+- Missing safe font fallbacks with global font variables; Customizer heading and body fallbacks when the webfont is unavailable (field-verified: both `font-family` rules now end in `,Helvetica,Arial,Lucida,sans-serif`)
+- Module font-weight defaults not following Theme Customizer settings; global font-weight variables differing between builder and frontend
+- Row Alignment affecting rows inside Flex layouts; alignment and sizing in imported layouts; Specialty section Flex row and nested Block row widths; unset nested Flex row gaps not following the parent; text alignment for Flex / Grid Buttons
+- Blog Grid default layout now shows three columns on desktop, two on tablet, one on phone
+- Image module disappearing on smaller screens after a larger breakpoint was disabled; Blog featured images, pagination and Read More links flashing at widths where they are disabled
+- Search and cart icons wrapping away from inline-centered Menu logos; Theme Builder footers beside the Submit button on full-width password-protected pages
+- Migrated Text alignment appearing in editable CSS classes; inherited Button icons appearing on hover after icons were disabled in the Customizer
+- Background image repeat differing between builder and frontend with presets; custom Page Settings z-index ignored on pages without a Theme Builder wrapper
+- Cache: eligible ordinary posts share cached CSS; shared CSS revisions no longer accumulate; repeated preset CSS on looped Groups prevented
+- Blank previews for self-hosted MP4 videos on iOS with no overlay
 
 ### Pattern
 If a user is on a Divi version older than the fix for their issue, the answer is "update Divi." For users who can't update (compatibility constraints, third-party module dependencies), provide a workaround appropriate to their version.

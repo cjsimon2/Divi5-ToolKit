@@ -1,6 +1,6 @@
 # Divi 5 CSS Selectors Reference
 
-> **Part of:** the `divi5-css-patterns` skill. See the parent `SKILL.md` for CSS patterns, override strategies, and best practices. Targets Divi 5.20.
+> **Part of:** the `divi5-css-patterns` skill. See the parent `SKILL.md` for CSS patterns, override strategies, and best practices. Targets Divi 5.21.
 
 ## Overview
 
@@ -159,6 +159,17 @@ One new module (Slot, 5.15) and several changes that affect what you can target.
 | Variable Modes on elements | 5.20 | Moded elements carry `data-divi-mode-colors="vm-<id>"` (or `-numbers`, etc.). `[data-divi-mode-colors="vm-<id>"] .my-card {}` works but IDs are random per site — prefer binding values to variables so modes flow through. Toggle/Add/Remove Mode interactions only flip this attribute. |
 | Stacked Option Group Presets publish in authored priority order | 5.20 | Free-Form CSS from stacked presets now cascades in the order shown in the builder (negative priorities included). |
 | Legacy CSS classes restored in Attributes settings; custom HTML attribute merging fixed | 5.20 | Classes that went missing from migrated modules' Attributes are back — re-check selectors you rewrote to work around it. |
+
+## 5.21 Selector Notes (December 2026)
+
+**Field-verified on a live 5.21.0 site, 2026-12-23.**
+
+| Selector | Since | What it is |
+|----------|-------|------------|
+| `.et_pb_menu__d5_inline_logo_layout`, `.et_pb_menu__inline_logo_grouped`, `.et_pb_menu__logo-slot` | 5.21 | Menu module, inline centered logo style; new rules apply from 981px |
+| `.et_pb_text_legacy_alignment` | 5.21 | Excluded by the alignment rules: `.et_pb_module.et_pb_text_align_left:not(:where(.et_pb_text_legacy_alignment))` (same for center, right, justified); specificity unchanged |
+| `.header-logo-container` | 5.21 | Fullwidth Header logo wrapper; new rules are wrapped in `:where()`, e.g. `:where(.et_pb_fullwidth_header_0 .header-content .header-logo-container)`, so a plain selector overrides them |
+| `.et_password_protected_form` | 5.21 | Password form; new base rule `display:flow-root` |
 
 ## Free-Form CSS Targeting (Divi 5)
 

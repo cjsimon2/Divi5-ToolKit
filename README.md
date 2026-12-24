@@ -9,7 +9,7 @@ A Claude Code plugin for Divi 5 development. It looks up selectors, generates an
 
 ## Why This Exists
 
-Divi's own AI tools act on builder content. That includes the AI Agents (5.12+) inside the Visual Builder, the official Divi MCP that Elegant Themes is testing, and the [third-party Divi MCP servers](#divi-site-mcp-servers-third-party-optional).
+Divi's own AI tools act on builder content. That includes the AI Agents (5.12+) inside the Visual Builder, the official Divi MCP from Elegant Themes, and the [third-party Divi MCP servers](#divi-site-mcp-servers-third-party-optional).
 
 This plugin gives Claude deep Divi 5 knowledge where the rest of your work happens: your CSS files, child theme, terminal, editor, and CI/CD pipeline. It knows Divi's selectors, specificity rules, breakpoints, Design Variables and how they render on the frontend, Free-Form CSS, Composable Settings, Components, the Canvas system, and the full module library. You don't have to provide that context by hand. Its builder-first rule also tells you when a Divi setting makes custom CSS unnecessary.
 
@@ -227,7 +227,7 @@ No MCP servers required. For extended capabilities, add to your `.mcp.json`:
 
 ### Divi site MCP servers (third-party, optional)
 
-These servers connect an AI client to a live WordPress site so it can read and edit Divi 5 page content: module trees, presets, variables, Theme Builder. They complement this plugin; they don't replace it. They work on the builder content stored in WordPress, while Divi5 Toolkit works on your CSS files, child theme, and CI. Elegant Themes' own Divi MCP is still in testing: parts appear in the 5.20 changelog, but it has no release date.
+These servers connect an AI client to a live WordPress site so it can read and edit Divi 5 page content: module trees, presets, variables, Theme Builder. They complement this plugin; they don't replace it. They work on the builder content stored in WordPress, while Divi5 Toolkit works on your CSS files, child theme, and CI. Elegant Themes' own Divi MCP has shipped and is free (announced December 23, 2026; not field-verified here).
 
 | Server | Focus | Model |
 |---|---|---|

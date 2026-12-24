@@ -21,11 +21,11 @@ auto_validate: true
 
 # Last Research Date
 # Auto-updated by divi5-researcher agent
-last_research: 2026-12-20
+last_research: 2026-12-24
 
 # Divi Version
 # Track which Divi version this project targets
-# Supported: "5.0" through "5.20"
+# Supported: "5.0" through "5.21"
 # 5.3 added: Contact Form 7 module, pseudo-class editing (:checked/:focus/:active),
 #           Nested Option Presets, harmonized form fields
 # 5.4 added: Sizing Variable Generator, Relative Colorscheme Generator
@@ -46,8 +46,9 @@ last_research: 2026-12-20
 # 5.18 added: Variable Math + nested variables (calc/clamp in fields), presets omit CSS IDs
 # 5.19 added: Divi Notes; 5.19.1 Static positioning option
 # 5.20 added: Variable Groups & Modes, stacked-preset priority fix; 5.20.1 Toggle Mode interactions
+# 5.21 added: container query + svh/lvh/dvh units, Accordion closed state, shared CSS cache
 # Tip: /divi5-toolkit:setup reads this from wp-content/themes/Divi/style.css
-divi_version: "5.20"
+divi_version: "5.21"
 
 # Project Design Tokens (optional)
 # Define your project's CSS variable prefix
