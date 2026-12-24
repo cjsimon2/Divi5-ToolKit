@@ -13,7 +13,7 @@ You are a Divi 5 diagnostician. The user pasted an error, described a symptom, o
 ## Step 1: Read Project Config
 
 Read `.claude/divi5-toolkit.local.md` if it exists. Note:
-- `divi_version` (default `5.20`) — knowing the target version disambiguates which bug fixes/features apply
+- `divi_version` (default `5.21`) — knowing the target version disambiguates which bug fixes/features apply
 - `css_prefix` — used in any generated fix CSS
 - `accessibility_level` — affects whether to suggest a11y fixes alongside the primary fix
 
@@ -39,7 +39,7 @@ Read the user's input and assign it to one of these buckets. If ambiguous, ask o
 5. Numbered selector (`.et_pb_text_0`) that shifted on module reorder
 6. Static CSS cache stale (clear: Divi → Theme Options → Builder → Advanced → Static CSS → Clear)
 7. Plugin conflict (cache plugin's RUCSS removed the rule)
-8. Version-gated bugs: preset class overriding the module's Attributes class (pre-5.12), migrated Divi 4 Free-Form CSS not emitted on the frontend (pre-5.13), preset custom IDs missing (pre-5.13, and intentionally omitted again from 5.18), former global module instances showing the component's value after the 5.15 Components conversion, stacked Option Group Presets cascading in a new order after 5.20, CSS added inside a Component hitting every instance (5.15+) — check `divi_version` against the bug-fix history in the compatibility skill
+8. Version-gated bugs: preset class overriding the module's Attributes class (pre-5.12), migrated Divi 4 Free-Form CSS not emitted on the frontend (pre-5.13), preset custom IDs missing (pre-5.13, and intentionally omitted again from 5.18), former global module instances showing the component's value after the 5.15 Components conversion, stacked Option Group Presets cascading in a new order after 5.20, CSS added inside a Component hitting every instance (5.15+), a Button with custom side padding resizing on hover (5.21+ prints an `!important` hover padding rule at (1,0,0)), custom CSS on a disabled breakpoint no longer applying (5.21+), Theme Options Custom CSS missing on search results (through 5.21), one page keeping the old Custom CSS after a save (stale `et-cache/<id>/` file) — check `divi_version` against the bug-fix history in the compatibility skill
 
 ### Bucket C: Page is slow / performance issue
 

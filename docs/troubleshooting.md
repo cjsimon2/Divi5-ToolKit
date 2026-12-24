@@ -238,6 +238,8 @@ body .et_pb_button:hover {
 }
 ```
 
+On Divi 5.21+, side padding on a Button with icons switched off needs more than this: see [A Button changes width on hover after updating to Divi 5.21](#a-button-changes-width-on-hover-after-updating-to-divi-521).
+
 ### Numbered selectors break when modules are reordered
 
 **Symptom:** You styled `.et_pb_text_0` and after rearranging the page, the wrong text module is now styled.
@@ -469,6 +471,58 @@ Use `/divi5-toolkit:generate` with "loop builder card" as the prompt to get a co
 **Cause:** Adding the first mode of a type also creates a base mode ("Light Mode" for colors). The builder won't delete that base mode, and while it exists Divi keeps emitting the modes stylesheet.
 
 **Fix:** Nothing breaks: the block repeats your default values and costs about 2 KB per page. Avoid it by trying modes on staging first.
+
+### A Button changes width on hover after updating to Divi 5.21
+
+**Symptom:** A Button module with icons switched off and a custom side padding resizes under the pointer.
+
+**Cause:** Divi 5.21 prints `#page-container :where(body #page-container .et_pb_section .et_pb_button_N:hover){padding-right:1em!important;padding-left:1em!important}`. `:where()` adds no specificity, so the rule is (1,0,0), and it is `!important`; `body .et_pb_button:hover` loses to it.
+
+**Fix:** Put `#page-container` in the selector and `!important` on the padding. A separate `:hover` selector is not needed:
+```css
+#page-container .my-btn.et_pb_button {
+  padding-left: 2em !important;
+  padding-right: 2em !important;
+}
+```
+If you do write `:hover` selectors and restyle the same button in more than one media-query block, repeat them in every block.
+
+### Search results page has none of the Theme Options Custom CSS
+
+**Symptom:** Custom CSS works on pages, posts and category archives, but the search results page shows none of it.
+
+**Cause:** The search results page loads `et-cache/global/et-divi-customizer-tb-….min.css`, which is the customizer CSS without the custom CSS store. Divi builds the file that way (seen on 5.20.1 and 5.21.0); it is not a stale cache.
+
+**Fix:** Print the store on search pages from a small site plugin:
+```php
+add_action( 'wp_head', function () {
+	if ( ! is_search() ) {
+		return;
+	}
+	$store = wp_get_custom_css_post();
+	if ( ! $store || '' === trim( $store->post_content ) || false !== stripos( $store->post_content, '</style' ) ) {
+		return;
+	}
+	echo '<style id="custom-css-search">' . $store->post_content . '</style>' . "\n";
+}, PHP_INT_MAX );
+```
+Before debugging selectors on any page type, look for one of your own classes or custom properties in what the page actually loads.
+
+### Custom CSS on a disabled breakpoint stopped applying after Divi 5.21
+
+**Symptom:** After updating to 5.21, custom CSS that had been taking effect is gone from the builder and the front end.
+
+**Cause:** The CSS is assigned to a disabled breakpoint. Before 5.21 it applied anyway; 5.21 fixed that.
+
+**Fix:** Enable the breakpoint, or move the CSS to an active one.
+
+### One page keeps the old Custom CSS after a Theme Options save
+
+**Symptom:** After saving Theme Options Custom CSS, every page shows the change except one. On the site where this was seen (Divi 5.21.0) it was the 404 page.
+
+**Cause:** That page's static CSS file is from before the save. Some pages get the custom CSS store in a file of their own (`et-cache/<id>/et-core-unified-….min.css`) instead of inline, and Divi writes that file only when it is missing. Requesting the page again does not rebuild it. The file was probably written by a request that was being answered while the CSS was saved (a 404 page is not page-cached, and missing URLs are requested all the time); that part is likely, not proven.
+
+**Fix:** Compare the `Last-Modified` of that page's `et-cache` file with other pages' files to confirm it is older. Then re-save that page: an empty update is enough (for example `POST /wp-json/wp/v2/pages/<id>` with the body `{}`), because saving a post removes its `et-cache/<id>/` folder and the next request writes the file again. Clearing Static CSS File Generation under Theme Options > Builder > Advanced does the same for every page; purge your page cache after that.
 
 ### Contact Form 7 Styler fields look unstyled
 

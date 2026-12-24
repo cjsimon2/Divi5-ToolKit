@@ -53,7 +53,7 @@ default_format: theme-options         # "theme-options" | "code-module"
 css_prefix: my                        # custom CSS class prefix
 
 # ─── Project Targeting ────────────────────────────────────────────────────
-divi_version: "5.20"                  # "5.0" through "5.20"
+divi_version: "5.21"                  # "5.0" through "5.21"
 active_breakpoints:                   # which of Divi 5's 7 breakpoints to use
   - phone
   - tablet
@@ -165,9 +165,10 @@ The Divi version your project targets.
 | `"5.17"` | Icon Manager (custom SVG / icon-font collections); native icons ship as WOFF2. |
 | `"5.18"` | Variable Math, nested variables, variables inside `calc()`/`clamp()`/`min()`/`max()`; presets stop emitting CSS IDs / `id` attributes. |
 | `"5.19"` | Divi Notes (builder-only); MultiView/Waypoints scripts pruned. 5.19.1 adds Static positioning and stops rendering instances of deleted components. |
-| `"5.20"` (recommended) | Variable Groups & Modes; stacked Option Group Presets publish in authored priority order; global variables cached; WP block styles dropped on Divi-only pages; layout-import CSS sanitization fix. 5.20.1 adds Toggle / Add / Remove Mode interactions. |
+| `"5.20"` | Variable Groups & Modes; stacked Option Group Presets publish in authored priority order; global variables cached; WP block styles dropped on Divi-only pages; layout-import CSS sanitization fix. 5.20.1 adds Toggle / Add / Remove Mode interactions. |
+| `"5.21"` (recommended) | Container query units in width settings and Global Number Variables; `svh` / `lvh` / `dvh` in sizing controls; Accordions can start closed; eligible posts share cached CSS; custom CSS on disabled breakpoints no longer applies; Buttons with icons off get an `!important` hover padding rule that custom padding has to beat. |
 
-**Recommendation:** Use `"5.20"` — or just run `/divi5-toolkit:setup`, which reads the installed version from the theme's `style.css`. The plugin tailors its advice to the version you set — `/audit` gates Composable Settings suggestions on 5.2+, the performance agent recommends Aspect Ratio for CLS only on 5.5+, the form CSS examples assume 5.3+ pseudo-class editing, grid advice prefers the Grid Editor on 5.9+, and so on.
+**Recommendation:** Use `"5.21"` — or just run `/divi5-toolkit:setup`, which reads the installed version from the theme's `style.css`. The plugin tailors its advice to the version you set — `/audit` gates Composable Settings suggestions on 5.2+, the performance agent recommends Aspect Ratio for CLS only on 5.5+, the form CSS examples assume 5.3+ pseudo-class editing, grid advice prefers the Grid Editor on 5.9+, and so on.
 
 **Read by:** `/setup` (writes), `/selector`, `/generate`, `/audit`, `/diagnose`, `/responsive`, `divi5-performance` agent (feature gating and version-aware advice)
 
@@ -292,7 +293,7 @@ validation_mode: advisory
 auto_validate: true
 default_format: theme-options
 css_prefix: my
-divi_version: "5.20"
+divi_version: "5.21"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -306,7 +307,7 @@ validation_mode: strict
 auto_validate: true
 default_format: child-theme
 css_prefix: acme         # set per client
-divi_version: "5.20"
+divi_version: "5.21"
 active_breakpoints: [phone, tablet, desktop, widescreen]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -320,7 +321,7 @@ validation_mode: strict
 auto_validate: true
 default_format: child-theme
 css_prefix: gov
-divi_version: "5.20"
+divi_version: "5.21"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: aaa
 flag_composable_alternatives: true
@@ -334,7 +335,7 @@ validation_mode: advisory
 auto_validate: true
 default_format: theme-options
 css_prefix: shop
-divi_version: "5.20"
+divi_version: "5.21"
 active_breakpoints: [phone, tablet, desktop, widescreen]
 accessibility_level: aa
 flag_composable_alternatives: true
@@ -348,7 +349,7 @@ validation_mode: advisory
 auto_validate: false      # skip the noise on throwaway code
 default_format: code-module
 css_prefix: tmp
-divi_version: "5.20"
+divi_version: "5.21"
 active_breakpoints: [phone, tablet, desktop]
 accessibility_level: off  # OK for throwaway code
 flag_composable_alternatives: false

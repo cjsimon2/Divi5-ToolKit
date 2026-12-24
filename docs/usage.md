@@ -63,11 +63,11 @@ It asks at most three questions (prefix, accessibility level, output format) and
 **Sample output (abbreviated):**
 ```
 DETECTED:
-  Divi version:   5.20.1 → "5.20"  (from wp-content/themes/Divi/style.css)
+  Divi version:   5.21.0 → "5.21"  (from wp-content/themes/Divi/style.css)
   Child theme:    wp-content/themes/divi-child
   CSS prefix:     acme (42 matches)
 WRITTEN:
-  divi_version: "5.20"  default_format: child-theme  css_prefix: acme ...
+  divi_version: "5.21"  default_format: child-theme  css_prefix: acme ...
 ```
 
 If the installed Divi is newer than the plugin's knowledge, it says so and recommends `/divi5-toolkit:research`. If it finds Divi 4, it stops and points you at the migration workflow.
@@ -581,7 +581,7 @@ Skills are auto-activating knowledge bundles. You don't invoke them — Claude l
 
 ### `divi5-css-patterns`
 
-**Activates when:** Writing CSS for Divi 5 / Divi 5.20, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 Filters (backdrop blur / invert / sepia), applying the 5.5 Aspect Ratio / Framing settings, the 5.3 pseudo-class editing modes (`:checked`, `:focus`, `:active`), Nested Option Presets, adding animations, styling WooCommerce, building accessible layouts, or developing a Divi child theme.
+**Activates when:** Writing CSS for Divi 5 / Divi 5.21, styling Divi modules (buttons, sections, rows, blurbs, toggles, forms including the 5.3 Contact Form 7 Styler and 5.11 Gravity Forms module), the newer modules (Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Payment Button, Imagely Gallery), working with Free-Form CSS and the `selector` keyword, overriding `.et_pb_*` classes, setting up design tokens or dark mode, using the 5.4 Sizing Variable Generator or Relative Colorscheme Generator, the 5.7 Gradient Variables and text effects, the 5.9 Variable Fonts and CSS Grid Editor, the 5.12 Filters (backdrop blur / invert / sepia), applying the 5.5 Aspect Ratio / Framing settings, the 5.3 pseudo-class editing modes (`:checked`, `:focus`, `:active`), Nested Option Presets, adding animations, styling WooCommerce, building accessible layouts, or developing a Divi child theme.
 
 **What it provides:**
 - Divi 5 architecture overview (React 18, Flexbox-first, Dynamic CSS, Composable Settings)
@@ -616,7 +616,7 @@ Skills are auto-activating knowledge bundles. You don't invoke them — Claude l
 
 ### `divi5-compatibility`
 
-**Activates when:** Validating CSS for Divi 5 / Divi 5.20 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing for CLS prevention, using the 5.3 pseudo-class editing modes, the 5.4 Variable Generators, the 5.7 Gradient Variables, the 5.9 Variable Fonts and CSS Grid Editor, Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, or fixing "styles not working" issues.
+**Activates when:** Validating CSS for Divi 5 / Divi 5.21 compatibility, checking unsupported features or units, troubleshooting Divi CSS that isn't applying, debugging plugin conflicts (WP Rocket, LiteSpeed, Wordfence, WooCommerce, Perfmatters), migrating from Divi 4 to Divi 5, understanding breakpoints, applying the 5.5 Aspect Ratio + Framing for CLS prevention, using the 5.3 pseudo-class editing modes, the 5.4 Variable Generators, the 5.7 Gradient Variables, the 5.9 Variable Fonts and CSS Grid Editor, Nested Option Presets, Critical CSS / Dynamic CSS / Inline Stylesheets, or fixing "styles not working" issues.
 
 **What it provides:**
 - CSS unit support (dropdown vs. advanced/custom CSS)
@@ -624,12 +624,12 @@ Skills are auto-activating knowledge bundles. You don't invoke them — Claude l
 - Modern CSS feature support (CSS variables, Grid, container queries, `:has()`, nesting, cascade layers)
 - 6 critical validation rules (button specificity, CSS variable scope, format wrapping, Module Element fields, numbered classes)
 - Responsive breakpoint reference
-- Common issues and fixes (button styles not applying, custom CSS overridden, CSS variables not working, builder vs. frontend, post-update style loss, font loading, mobile layout, hover states)
+- Common issues and fixes (button styles not applying, custom CSS overridden, CSS variables not working, builder vs. frontend, post-update style loss, font loading, mobile layout, hover states, the 5.21 Button hover padding rule, search results without the custom CSS store)
 - Plugin conflict reference (cache plugins, security plugins, WooCommerce)
 - Divi 4 → Divi 5 migration checklist
 - Debugging techniques (DevTools, Safe Mode, Static CSS, D5 Dev Tool)
 - Composable Settings compatibility table (what CSS Composable Settings replaces, through 5.20 — incl. Variable Math, Variable Modes, Icon Manager, Collapsible Mobile Menu, Static positioning)
-- Known Divi 5.2–5.20 bug fix history (including the 5.12 preset-class merge, 5.13 migrated Free-Form CSS, 5.15 Components conversion, 5.18 preset-ID omission, and 5.20 stacked-preset priority fixes)
+- Known Divi 5.2–5.21 bug fix history (including the 5.12 preset-class merge, 5.13 migrated Free-Form CSS, 5.15 Components conversion, 5.18 preset-ID omission, 5.20 stacked-preset priority, and 5.21 disabled-breakpoint CSS fixes)
 - Error messages reference
 
 **Supporting files (loaded on demand):**
@@ -649,7 +649,8 @@ Skills are auto-activating knowledge bundles. You don't invoke them — Claude l
 - Image optimization: lazy-load background-image pattern, preload + `fetchpriority="high"` for LCP image, Aspect Ratio (5.5+)
 - Cache plugin compatibility matrix (Perfmatters, WP Rocket, LiteSpeed, Autoptimize, WP-Optimize, Hummingbird, W3 Total Cache) plus managed-host page caches (5.12 over-purge fix)
 - 5.13 Conditional Display asset pruning (hidden modules load no JS/webfonts)
-- 5.17–5.20 frontend changes: WOFF2 native icons, MultiView/Waypoints pruning, cached global variables, WP block styles dropped on Divi-only pages, no image download at breakpoints where the image is removed
+- 5.17–5.21 frontend changes: WOFF2 native icons, MultiView/Waypoints pruning, cached global variables, WP block styles dropped on Divi-only pages, no image download at breakpoints where the image is removed, CSS cache shared between eligible posts (5.21)
+- Where the custom CSS store is delivered per page type (page or post, category archive, 404 page, search results), and what to do when one page's file is stale
 - Auditing checklist (Lighthouse ≥ 90, LCP < 2.5s, INP < 200ms, CLS < 0.1, no render-blocking CSS, no external font requests)
 - Common misconfigurations and "Divi is slow because of X" myths
 

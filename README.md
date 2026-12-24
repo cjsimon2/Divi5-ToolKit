@@ -2,7 +2,8 @@
 
 A Claude Code plugin for Divi 5 development. It looks up selectors, generates and validates Divi-ready CSS, scaffolds page sections, and audits project CSS. It checks responsive layouts, accessibility, and Core Web Vitals, diagnoses symptoms, and learns from errors. Its Divi 5 knowledge base tracks every Divi release and is field-verified against live Divi markup.
 
-**Current with Divi 5.20.1** (December 2026):
+**Current with Divi 5.21.0** (December 2026):
+- **New in 5.21:** container query and `svh` / `lvh` / `dvh` units in sizing fields, Accordions that start closed, a shared CSS cache, and a Button hover rule that custom padding now has to beat.
 - **Design system:** Components + Slots, Variable Groups & Modes (native light/dark theming), Variable Math (`calc()`/`clamp()` in builder fields), Gradient Variables, Variable Generators.
 - **Tools:** Icon Manager, Variable Fonts, CSS Grid Editor, Loop Filters, Aspect Ratio / Framing, pseudo-class editing, Composable Settings, Canvas system, Loop Builder.
 - **Modules added since 5.6:** Timeline, Breadcrumbs, SVG, Table of Contents, Instagram Feed, Tooltip, Post Filter, Charts, Gravity Forms, Imagely Gallery, Payment Button, Slot.
@@ -23,7 +24,7 @@ This plugin gives Claude deep Divi 5 knowledge where the rest of your work happe
 - **Project Audit**: Whole-project CSS health scoring with graded report and prioritized fix list
 - **Responsive Device Check**: Verifies a page at 9 real device sizes (360px Android through 2560px ultrawide) — live viewport testing + screenshots via a browser MCP server, or static CSS risk analysis without one
 - **Accessibility Checking**: WCAG 2.1 AA compliance — focus indicators, color contrast, reduced motion, touch targets
-- **Divi 5 Knowledge Base**: Complete selector reference, 20+ D5-native modules, Components + Slots, Design Variables (including Modes and Math) and their frontend CSS output, Preset hierarchy, responsive breakpoints, Composable Settings, Canvas system, Loop Builder + Loop Filters, and the per-version bug-fix history from 5.2 to 5.20
+- **Divi 5 Knowledge Base**: Complete selector reference, 20+ D5-native modules, Components + Slots, Design Variables (including Modes and Math) and their frontend CSS output, Preset hierarchy, responsive breakpoints, Composable Settings, Canvas system, Loop Builder + Loop Filters, and the per-version bug-fix history from 5.2 to 5.21
 - **Error Learning**: Paste Divi errors — the plugin analyzes, fixes, and remembers the pattern
 - **Self-Updating**: `/divi5-toolkit:research` refreshes the plugin's own knowledge base from upstream Divi sources on demand (recommended weekly — check `last_research` in your config)
 - **Migration Support**: Converts Divi 4 CSS patterns for Divi 5 compatibility
@@ -167,7 +168,7 @@ Internal docs:
 - WooCommerce styling problems
 - Divi 4 to 5 migration patterns
 - Debugging with Safe Mode, DevTools, D5 Dev Tool
-- Divi 5.2–5.20 bug fix history (transform corruption, box-shadow hover, loop CSS, linter false positives, cache-related style loss, preset-class override, migrated Free-Form CSS, the 5.15 Components conversion, 5.18 preset-ID omission, 5.20 stacked-preset priority, and the per-version fixes documented in the compatibility skill)
+- Divi 5.2–5.21 bug fix history (transform corruption, box-shadow hover, loop CSS, linter false positives, cache-related style loss, preset-class override, migrated Free-Form CSS, the 5.15 Components conversion, 5.18 preset-ID omission, 5.20 stacked-preset priority, the 5.21 Button hover padding rule, and the per-version fixes documented in the compatibility skill)
 
 ### CSS Example Library
 - **Button Variants** — primary, secondary, outline, sizes
@@ -250,7 +251,7 @@ Key settings:
 validation_mode: advisory             # "advisory" (warnings) or "strict" (blocking errors)
 default_format: theme-options         # "theme-options" | "code-module" | "child-theme" | "free-form"
 auto_validate: true                   # validate CSS files automatically after Write/Edit
-divi_version: "5.20"                  # target Divi version — set by /setup, read by most commands
+divi_version: "5.21"                  # target Divi version — set by /setup, read by most commands
 css_prefix: my                        # your custom CSS class prefix
 active_breakpoints:                   # which of Divi 5's 7 breakpoints to use
   - phone
@@ -420,6 +421,25 @@ divi5-toolkit/                            # ← repo root + marketplace root
 ```
 
 ## Changelog
+
+### v2.7.0 (December 24, 2026)
+
+- **Knowledge base caught up to Divi 5.21.0** (December 22, 2026). The help-center changelog was read in full and checked against a live site that updated from 5.20.1 to 5.21.0:
+  - **New in 5.21:** container query units in width settings and Global Number Variables; `svh` / `lvh` / `dvh` in sizing controls; Accordions can start closed; Contact Form success and error message styling; Gallery Slider arrow and dot colors; separate Logo Image controls in the Hero module; eligible posts share cached CSS. No new modules.
+  - **Three new Common Issues in the compatibility skill**, each with symptom, cause and fix:
+    - A Button changes width on hover after custom padding. 5.21 prints an `!important` `:hover` padding rule at specificity (1,0,0) for Buttons with icons switched off, so `body .et_pb_button:hover` no longer wins. The fix is `#page-container` in the selector plus `!important`; a separate `:hover` selector is not needed.
+    - A search results page has none of the Theme Options Custom CSS. Divi builds that page's stylesheet without the custom CSS store (5.20.1 and 5.21.0). The fix is a few lines in a site plugin.
+    - CSS on a disabled breakpoint stopped applying. Before 5.21 it applied by mistake.
+  - A "Fixed in 5.21" history (12 items) in the compatibility skill, a 5.21 builder-first section in the css-patterns skill, 5.21 selector notes (the Menu inline centered logo classes, `.et_pb_text_legacy_alignment`, `.header-logo-container` inside `:where()`, `.et_password_protected_form`), and the 5.21 cache changes in the performance skill.
+  - **Field-verified on a live 5.21.0 site (December 23 and 24):**
+    - Where the custom CSS store is delivered: inline in `et-critical-inline-css` on a page or post, in `et-cache/taxonomy/category/<id>/et-divi-customizer-….min.css` on a category archive, in the page's own `et-cache/<id>/et-core-unified-….min.css` on a 404 page, and nowhere on search results.
+    - A page's static CSS file can be left over from before a Custom CSS save. Requesting the page again does not rebuild it; re-saving the page does.
+    - A four-column flex row switches at 862px, not at 980 or 767. Read the page's own media queries.
+    - Text modules with a set font size and default line height now print `line-height:var(--et_global_body_font_height,1.7em)`; measured pages came out 1–2px shorter on phones.
+    - The global heading and body `font-family` rules end in `,Helvetica,Arial,Lucida,sans-serif`, and self-hosted video URLs end in `#t=0.001`.
+- **The official Divi MCP has shipped** (announced December 23, 2026): free, for WordPress 6.9+, enabled at Divi > Divi MCP. The README, the css-patterns skill, `/research` and the researcher agent now say so. It is not field-verified here. Still open: its minimum Divi version, and whether any tool can write the Custom CSS store.
+- **Docs:** four new troubleshooting entries (Button width on hover after 5.21, search results without Custom CSS, CSS on a disabled breakpoint, one page keeping the old Custom CSS after a save). `/diagnose` routes the 5.21 version-gated bugs. `docs/configuration.md` adds the 5.21 row.
+- **Config:** template default `divi_version` bumped `"5.20"` → `"5.21"`; `last_research` bumped to `2026-12-24`. All agents and commands reference 5.21 as current. No new commands, agents or skills; no breaking changes. The GitHub repository description now reads Divi 5.21.
 
 ### v2.6.0 (December 21, 2026)
 

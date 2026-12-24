@@ -71,8 +71,11 @@ Theme Options Custom CSS / Additional CSS, verified on 5.20.1 and again on a liv
 | Page or post | Inline, in `<style id="et-critical-inline-css">` |
 | Category archive | `et-cache/taxonomy/category/<id>/et-divi-customizer-tb-….min.css` |
 | Search results | **Nowhere.** `et-cache/global/et-divi-customizer-tb-….min.css` is the same customizer CSS without the store |
+| 404 page (a regular page shown for missing URLs by a 404-page plugin; field-verified 2026-12-24) | A linked file of its own, `et-cache/<page id>/et-core-unified-tb-…-<page id>.min.css`, not inline |
 
 For the search-page workaround, see the compatibility skill.
+
+**A per-page file can be stale.** Divi writes a page's `et-cache/<id>/` file only when it is missing. On the 5.21.0 site, after a Custom CSS save, the 404 page's file was dated 22 seconds before the first rebuilt file of any other page and still held the old store (probably written by a request answered during the save; not proven). Requesting the page again did not rebuild it. An empty update of that page (`POST /wp-json/wp/v2/pages/<id>` with `{}`) did: saving a post removes its `et-cache/<id>/` folder. To spot a stale file, compare its `Last-Modified` with other pages' files.
 
 ## Core Web Vitals: What Hurts You in Divi 5
 

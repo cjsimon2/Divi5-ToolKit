@@ -28,8 +28,8 @@ Run these detections with `Glob` / `Grep` / `Read`. Skip `node_modules/`, `vendo
 
 ### 2a. Installed Divi version
 - `Glob` for `**/themes/Divi/style.css`.
-- Read the first 30 lines and parse the `Version:` header (e.g., `Version: 5.20.1`).
-- Truncate to `major.minor` for `divi_version` (`5.20.1` → `"5.20"`).
+- Read the first 30 lines and parse the `Version:` header (e.g., `Version: 5.21.0`).
+- Truncate to `major.minor` for `divi_version` (`5.21.0` → `"5.21"`).
 - If the detected version is **newer** than the newest version this plugin documents (see the compatibility skill header), say so and recommend `/divi5-toolkit:research` after setup.
 - If no Divi theme is found (CSS-only repo, child theme repo without the parent), fall back to the template default and say you assumed it.
 
@@ -84,7 +84,7 @@ DIVI5 TOOLKIT SETUP
 Config: .claude/divi5-toolkit.local.md  ([created | refreshed])
 
 DETECTED:
-  Divi version:   [5.20.1 → "5.20"]  (from wp-content/themes/Divi/style.css)
+  Divi version:   [5.21.0 → "5.21"]  (from wp-content/themes/Divi/style.css)
   Child theme:    [path | none]
   CSS prefix:     [acme (42 matches) | my (default)]
   WooCommerce:    [yes | no]
